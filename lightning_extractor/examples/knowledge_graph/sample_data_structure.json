@@ -1,0 +1,269 @@
+{
+  "knowledge_graph_sample_structure": {
+    "description": "Example data structure for future knowledge graph extraction implementation",
+    "version": "1.0.0",
+    "last_updated": "2024-01-15"
+  },
+  "sample_input_formats": {
+    "corporate_documents": {
+      "annual_report": {
+        "format": "PDF",
+        "content_types": [
+          "Executive summary",
+          "Financial statements", 
+          "Board of directors",
+          "Organizational structure",
+          "Business relationships",
+          "Strategic partnerships"
+        ],
+        "expected_entities": [
+          "Person (executives, board members)",
+          "Organization (subsidiaries, partners)",
+          "Location (offices, markets)",
+          "Financial_Metric (revenue, profit)",
+          "Product (services, offerings)",
+          "Event (acquisitions, launches)"
+        ],
+        "expected_relationships": [
+          "WORKS_FOR (Person -> Organization)",
+          "LOCATED_IN (Organization -> Location)",
+          "OWNS (Organization -> Organization)",
+          "PARTNERS_WITH (Organization -> Organization)",
+          "REPORTS_TO (Person -> Person)",
+          "ACQUIRED (Organization -> Organization)"
+        ]
+      },
+      "press_releases": {
+        "format": "TXT/HTML",
+        "content_types": [
+          "Product announcements",
+          "Executive appointments",
+          "Partnership announcements",
+          "Financial results",
+          "Strategic initiatives"
+        ],
+        "temporal_aspects": [
+          "Event dates",
+          "Announcement timing",
+          "Effective dates",
+          "Historical context"
+        ]
+      }
+    },
+    "academic_papers": {
+      "research_publication": {
+        "format": "PDF",
+        "content_types": [
+          "Abstract",
+          "Introduction", 
+          "Methodology",
+          "Results",
+          "References",
+          "Author affiliations"
+        ],
+        "expected_entities": [
+          "Author (researchers, scientists)",
+          "Institution (universities, labs)",
+          "Concept (theories, methods)",
+          "Publication (papers, journals)",
+          "Dataset (experimental data)",
+          "Technology (tools, software)"
+        ],
+        "expected_relationships": [
+          "AUTHORED_BY (Publication -> Author)",
+          "AFFILIATED_WITH (Author -> Institution)",
+          "CITES (Publication -> Publication)",
+          "USES_METHOD (Publication -> Concept)",
+          "BUILDS_ON (Concept -> Concept)",
+          "COLLABORATES_WITH (Author -> Author)"
+        ]
+      },
+      "citation_network": {
+        "format": "JSON/CSV",
+        "structure": {
+          "papers": [
+            {
+              "paper_id": "string",
+              "title": "string",
+              "authors": ["string"],
+              "year": "integer",
+              "venue": "string",
+              "citations": ["paper_id"]
+            }
+          ]
+        }
+      }
+    },
+    "news_articles": {
+      "news_content": {
+        "format": "TXT/JSON",
+        "content_types": [
+          "Breaking news",
+          "Feature articles",
+          "Opinion pieces",
+          "Event coverage",
+          "Interview transcripts"
+        ],
+        "expected_entities": [
+          "Person (politicians, celebrities, experts)",
+          "Organization (companies, governments)",
+          "Location (cities, countries, venues)",
+          "Event (meetings, conferences, incidents)",
+          "Topic (issues, themes, subjects)",
+          "Date_Time (when events occurred)"
+        ],
+        "expected_relationships": [
+          "MENTIONED_IN (Entity -> Article)",
+          "PARTICIPATED_IN (Person -> Event)",
+          "OCCURRED_AT (Event -> Location)",
+          "RELATED_TO (Topic -> Topic)",
+          "CAUSED_BY (Event -> Event)",
+          "RESULTED_IN (Event -> Event)"
+        ]
+      }
+    }
+  },
+  "sample_output_formats": {
+    "json_graph": {
+      "nodes": [
+        {
+          "id": "unique_identifier",
+          "type": "entity_type",
+          "label": "display_name",
+          "properties": {
+            "name": "string",
+            "description": "string",
+            "confidence": "float",
+            "source": "string",
+            "extracted_at": "timestamp"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "unique_identifier",
+          "source": "source_node_id",
+          "target": "target_node_id",
+          "type": "relationship_type",
+          "label": "relationship_label",
+          "properties": {
+            "confidence": "float",
+            "weight": "float",
+            "temporal": "timestamp_range",
+            "source": "string",
+            "extracted_at": "timestamp"
+          }
+        }
+      ],
+      "metadata": {
+        "extraction_id": "string",
+        "total_nodes": "integer",
+        "total_edges": "integer",
+        "extraction_time": "timestamp",
+        "data_sources": ["string"],
+        "confidence_threshold": "float"
+      }
+    },
+    "cypher_queries": {
+      "description": "Neo4j Cypher queries for graph database import",
+      "node_creation": [
+        "CREATE (p:Person {name: 'John Doe', role: 'CEO', confidence: 0.95})",
+        "CREATE (o:Organization {name: 'TechCorp', industry: 'Technology'})",
+        "CREATE (l:Location {name: 'San Francisco', type: 'City'})"
+      ],
+      "relationship_creation": [
+        "MATCH (p:Person {name: 'John Doe'}), (o:Organization {name: 'TechCorp'}) CREATE (p)-[:WORKS_FOR {since: '2020-01-01', confidence: 0.90}]->(o)",
+        "MATCH (o:Organization {name: 'TechCorp'}), (l:Location {name: 'San Francisco'}) CREATE (o)-[:LOCATED_IN {confidence: 0.85}]->(l)"
+      ]
+    },
+    "rdf_turtle": {
+      "description": "RDF/Turtle format for semantic web applications",
+      "prefixes": {
+        "@prefix ex": "<http://example.org/>",
+        "@prefix foaf": "<http://xmlns.com/foaf/0.1/>",
+        "@prefix org": "<http://www.w3.org/ns/org#>"
+      },
+      "triples": [
+        "ex:john_doe a foaf:Person ;",
+        "    foaf:name 'John Doe' ;",
+        "    org:memberOf ex:techcorp .",
+        "ex:techcorp a org:Organization ;",
+        "    foaf:name 'TechCorp' ;",
+        "    org:hasLocation ex:san_francisco ."
+      ]
+    }
+  },
+  "extraction_strategies": {
+    "entity_extraction": {
+      "named_entity_recognition": {
+        "techniques": ["spaCy NER", "BERT-based models", "Custom domain models"],
+        "entity_types": ["PERSON", "ORG", "GPE", "DATE", "MONEY", "PRODUCT"],
+        "confidence_scoring": "ML-based confidence estimation"
+      },
+      "entity_linking": {
+        "techniques": ["Knowledge base matching", "Semantic similarity", "Context disambiguation"],
+        "knowledge_bases": ["Wikidata", "DBpedia", "Domain-specific ontologies"],
+        "disambiguation": "Context-aware entity resolution"
+      }
+    },
+    "relationship_extraction": {
+      "pattern_based": {
+        "techniques": ["Dependency parsing", "Regular expressions", "Template matching"],
+        "patterns": ["Subject-Verb-Object", "Prepositional phrases", "Appositive constructions"]
+      },
+      "machine_learning": {
+        "techniques": ["Transformer models", "Graph neural networks", "Relation classification"],
+        "training_data": ["Annotated corpora", "Distant supervision", "Few-shot learning"]
+      }
+    },
+    "graph_construction": {
+      "node_creation": {
+        "deduplication": "Entity resolution across sources",
+        "property_merging": "Confidence-weighted property aggregation",
+        "type_inference": "Hierarchical type assignment"
+      },
+      "edge_creation": {
+        "relationship_validation": "Consistency checking across sources",
+        "weight_calculation": "Frequency and confidence-based weighting",
+        "temporal_modeling": "Time-aware relationship representation"
+      }
+    }
+  },
+  "quality_metrics": {
+    "entity_quality": {
+      "precision": "Correctly identified entities / Total identified entities",
+      "recall": "Correctly identified entities / Total actual entities",
+      "f1_score": "Harmonic mean of precision and recall"
+    },
+    "relationship_quality": {
+      "accuracy": "Correctly identified relationships / Total relationships",
+      "completeness": "Extracted relationships / Expected relationships",
+      "consistency": "Non-contradictory relationships / Total relationships"
+    },
+    "graph_quality": {
+      "connectivity": "Connected components analysis",
+      "density": "Actual edges / Possible edges",
+      "clustering": "Community detection metrics"
+    }
+  },
+  "use_case_examples": {
+    "corporate_intelligence": {
+      "objective": "Map business relationships and organizational structures",
+      "key_entities": ["Companies", "Executives", "Products", "Markets"],
+      "key_relationships": ["Ownership", "Partnerships", "Competition", "Supply chains"],
+      "applications": ["Due diligence", "Market analysis", "Risk assessment"]
+    },
+    "research_networks": {
+      "objective": "Analyze academic collaboration and knowledge flow",
+      "key_entities": ["Researchers", "Institutions", "Publications", "Concepts"],
+      "key_relationships": ["Collaboration", "Citation", "Affiliation", "Expertise"],
+      "applications": ["Research impact", "Collaboration opportunities", "Trend analysis"]
+    },
+    "regulatory_compliance": {
+      "objective": "Track regulatory relationships and compliance requirements",
+      "key_entities": ["Regulations", "Organizations", "Compliance officers", "Violations"],
+      "key_relationships": ["Governs", "Complies with", "Violates", "Reports to"],
+      "applications": ["Compliance monitoring", "Risk management", "Audit trails"]
+    }
+  }
+}

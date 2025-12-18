@@ -1,0 +1,124 @@
+{
+  "transactions": [
+    {
+      "customer_id": "CUST001",
+      "transaction_id": "TXN001",
+      "date": "2024-01-15",
+      "amount": -1200.50,
+      "category": "Groceries",
+      "merchant": "Whole Foods Market",
+      "payment_method": "Debit Card",
+      "location": "San Francisco, CA"
+    },
+    {
+      "customer_id": "CUST001",
+      "transaction_id": "TXN002",
+      "date": "2024-01-16",
+      "amount": -85.00,
+      "category": "Dining",
+      "merchant": "The French Laundry",
+      "payment_method": "Credit Card",
+      "location": "Yountville, CA"
+    },
+    {
+      "customer_id": "CUST002",
+      "transaction_id": "TXN003",
+      "date": "2024-01-15",
+      "amount": -45.99,
+      "category": "Shopping",
+      "merchant": "Amazon",
+      "payment_method": "Credit Card",
+      "location": "Online"
+    },
+    {
+      "customer_id": "CUST003",
+      "transaction_id": "TXN004",
+      "date": "2024-01-14",
+      "amount": -2500.00,
+      "category": "Investment",
+      "merchant": "Vanguard",
+      "payment_method": "Wire Transfer",
+      "location": "Chicago, IL"
+    },
+    {
+      "customer_id": "CUST004",
+      "transaction_id": "TXN005",
+      "date": "2024-01-13",
+      "amount": -320.75,
+      "category": "Healthcare",
+      "merchant": "Austin Medical Center",
+      "payment_method": "Debit Card",
+      "location": "Austin, TX"
+    },
+    {
+      "customer_id": "CUST005",
+      "transaction_id": "TXN006",
+      "date": "2024-01-12",
+      "amount": -150.00,
+      "category": "Utilities",
+      "merchant": "Seattle City Light",
+      "payment_method": "Auto Pay",
+      "location": "Seattle, WA"
+    },
+    {
+      "customer_id": "CUST006",
+      "transaction_id": "TXN007",
+      "date": "2024-01-11",
+      "amount": -89.99,
+      "category": "Technology",
+      "merchant": "Apple Store",
+      "payment_method": "Credit Card",
+      "location": "Boston, MA"
+    },
+    {
+      "customer_id": "CUST007",
+      "transaction_id": "TXN008",
+      "date": "2024-01-10",
+      "amount": -5000.00,
+      "category": "Luxury",
+      "merchant": "Rolex Boutique",
+      "payment_method": "Credit Card",
+      "location": "Miami, FL"
+    },
+    {
+      "customer_id": "CUST008",
+      "transaction_id": "TXN009",
+      "date": "2024-01-09",
+      "amount": -65.50,
+      "category": "Education",
+      "merchant": "Barnes & Noble",
+      "payment_method": "Debit Card",
+      "location": "Denver, CO"
+    },
+    {
+      "customer_id": "CUST009",
+      "transaction_id": "TXN010",
+      "date": "2024-01-08",
+      "amount": -180.00,
+      "category": "Entertainment",
+      "merchant": "Phoenix Suns Arena",
+      "payment_method": "Credit Card",
+      "location": "Phoenix, AZ"
+    }
+  ],
+  "spending_patterns": {
+    "CUST001": {
+      "monthly_avg_spending": 3500,
+      "top_categories": ["Groceries", "Dining", "Technology"],
+      "preferred_payment_method": "Credit Card",
+      "spending_trend": "Increasing"
+    },
+    "CUST002": {
+      "monthly_avg_spending": 2200,
+      "top_categories": ["Shopping", "Dining", "Entertainment"],
+      "preferred_payment_method": "Credit Card",
+      "spending_trend": "Stable"
+    },
+    "CUST003": {
+      "monthly_avg_spending": 8500,
+      "top_categories": ["Investment", "Luxury", "Travel"],
+      "preferred_payment_method": "Wire Transfer",
+      "spending_trend": "Increasing"
+    }
+  }
+}

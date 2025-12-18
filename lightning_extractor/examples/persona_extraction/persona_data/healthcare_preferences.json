@@ -1,0 +1,69 @@
+{
+  "patient_preferences": [
+    {
+      "patient_id": "PAT001",
+      "dietary_preferences": ["Low carb", "Diabetic-friendly", "Mediterranean"],
+      "exercise_preferences": ["Walking", "Swimming", "Yoga"],
+      "technology_comfort": "Medium",
+      "health_app_usage": ["Glucose monitoring", "Calorie tracking"],
+      "appointment_preferences": {
+        "preferred_day": "Weekdays",
+        "preferred_time": "Morning",
+        "telehealth_acceptance": true
+      }
+    },
+    {
+      "patient_id": "PAT002",
+      "dietary_preferences": ["High protein", "Organic", "Meal prep friendly"],
+      "exercise_preferences": ["Weight training", "Running", "Cycling"],
+      "technology_comfort": "High",
+      "health_app_usage": ["Fitness tracking", "Nutrition logging", "Sleep monitoring"],
+      "appointment_preferences": {
+        "preferred_day": "Weekends",
+        "preferred_time": "Evening",
+        "telehealth_acceptance": true
+      }
+    },
+    {
+      "patient_id": "PAT003",
+      "dietary_preferences": ["Low sodium", "Heart healthy", "Traditional"],
+      "exercise_preferences": ["Light walking", "Chair exercises", "Tai Chi"],
+      "technology_comfort": "Low",
+      "health_app_usage": ["Blood pressure monitoring"],
+      "appointment_preferences": {
+        "preferred_day": "Weekdays",
+        "preferred_time": "Afternoon",
+        "telehealth_acceptance": false
+      }
+    },
+    {
+      "patient_id": "PAT004",
+      "dietary_preferences": ["Anti-inflammatory", "Whole foods", "Smoothies"],
+      "exercise_preferences": ["Running", "CrossFit", "Rock climbing"],
+      "technology_comfort": "High",
+      "health_app_usage": ["Inhaler tracking", "Air quality monitoring", "Workout logging"],
+      "appointment_preferences": {
+        "preferred_day": "Any",
+        "preferred_time": "Morning",
+        "telehealth_acceptance": true
+      }
+    }
+  ],
+  "wellness_programs": {
+    "diabetes_management": {
+      "participants": ["PAT001"],
+      "engagement_level": "High",
+      "completion_rate": 85
+    },
+    "cardiac_wellness": {
+      "participants": ["PAT003", "PAT006"],
+      "engagement_level": "Medium",
+      "completion_rate": 70
+    },
+    "fitness_challenge": {
+      "participants": ["PAT002", "PAT004", "PAT008"],
+      "engagement_level": "High",
+      "completion_rate": 92
+    }
+  }
+}

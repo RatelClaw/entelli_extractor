@@ -1,0 +1,117 @@
+%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+/Resources <<
+/Font <<
+/F1 5 0 R
+>>
+>>
+>>
+endobj
+
+4 0 obj
+<<
+/Length 1200
+>>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+(CUSTOMER BEHAVIORAL PREFERENCES REPORT) Tj
+0 -30 Td
+(Banking Sector Analysis - Q4 2024) Tj
+0 -50 Td
+(Customer ID: CUST001 - John Smith) Tj
+0 -20 Td
+(Behavioral Profile:) Tj
+0 -15 Td
+(- Prefers digital banking channels over branch visits) Tj
+0 -15 Td
+(- High engagement with mobile app notifications) Tj
+0 -15 Td
+(- Responds well to personalized investment recommendations) Tj
+0 -15 Td
+(- Values security features and fraud protection) Tj
+0 -15 Td
+(- Interested in sustainable investment options) Tj
+0 -30 Td
+(Communication Preferences:) Tj
+0 -15 Td
+(- Email preferred for account statements and updates) Tj
+0 -15 Td
+(- SMS for urgent security alerts only) Tj
+0 -15 Td
+(- Push notifications for transaction confirmations) Tj
+0 -30 Td
+(Product Interests:) Tj
+0 -15 Td
+(- Premium credit cards with travel rewards) Tj
+0 -15 Td
+(- Investment products with moderate risk) Tj
+0 -15 Td
+(- Home mortgage refinancing options) Tj
+0 -15 Td
+(- Business banking services for side consulting) Tj
+0 -30 Td
+(Customer ID: CUST003 - Michael Brown) Tj
+0 -20 Td
+(Behavioral Profile:) Tj
+0 -15 Td
+(- Prefers personal relationship manager contact) Tj
+0 -15 Td
+(- High-value transaction patterns) Tj
+0 -15 Td
+(- Active in wealth management discussions) Tj
+0 -15 Td
+(- Seeks exclusive banking privileges) Tj
+0 -30 Td
+(Risk Tolerance: Aggressive investor profile) Tj
+0 -15 Td
+(Investment Focus: Growth stocks, real estate, alternative investments) Tj
+ET
+endstream
+endobj
+
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000274 00000 n 
+0000001526 00000 n 
+trailer
+<<
+/Size 6
+/Root 1 0 R
+>>
+startxref
+1625
+%%EOF

@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/core/models.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.8, 1.0, 300, 'Additional metadata', 'Chat data content', 'Confidence scores', 'Database table name', 'Extracted data', 'Extracted data value', 'Extraction intent', 'Extraction status', 'List of sources used', 'Path to file source', 'Path to the file', 'Performance metrics', 'Request identifier', 'Source of the data', 'Synthesis timestamp', 'Target domain sector', 'Target sector', 'Total execution time', 'Type of chat source', 'Validation results', 'conversation_log', 'csv', 'custom', 'database_table', 'document_rag', 'docx', 'education', 'finance', 'financial_analysis', 'general', 'healthcare', 'json', 'json_chat', 'knowledge_graph', 'markdown', 'pdf', 'persona', 'retail', 'source_type', 'technology', 'txt']

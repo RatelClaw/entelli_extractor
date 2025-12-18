@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/llm/model_selector.py
+# hypothesis_version: 6.141.1
+
+[0.0, 2e-05, 0.00013, 0.00025, 0.002, 0.003, 0.01, 0.015, 0.03, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.92, 0.95, 0.98, 1.0, 1.5, 3.0, 4.0, 5.0, 6.0, 8.0, 15.0, 4096, 8191, 8192, 16385, 128000, 200000, 'analysis', 'batch', 'chat', 'complex_reasoning', 'complex_tasks', 'critical', 'critical_analysis', 'embedding', 'entity_extraction', 'fast', 'general', 'high', 'high_quality', 'intent_analysis', 'long_context', 'low', 'medium', 'openai/gpt-3.5-turbo', 'openai/gpt-4', 'openai/gpt-4-turbo', 'openrouter', 'query_generation', 'real_time', 'reasoning', 'schema_analysis', 'semantic_search', 'standard', 'text_generation', 'writing']

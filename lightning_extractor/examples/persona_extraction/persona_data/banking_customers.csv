@@ -1,0 +1,11 @@
+customer_id,first_name,last_name,age,gender,income,occupation,education_level,marital_status,city,state,account_type,account_balance,credit_score,years_with_bank,preferred_contact_method,investment_risk_tolerance,digital_banking_usage
+CUST001,John,Smith,34,Male,75000,Software Engineer,Bachelor's,Married,San Francisco,CA,Premium Checking,25000,750,5,Email,Moderate,High
+CUST002,Sarah,Johnson,28,Female,52000,Marketing Manager,Master's,Single,New York,NY,Standard Checking,8500,720,3,SMS,Conservative,High
+CUST003,Michael,Brown,45,Male,120000,Financial Advisor,Master's,Married,Chicago,IL,Private Banking,150000,800,12,Phone,Aggressive,Medium
+CUST004,Emily,Davis,31,Female,68000,Nurse,Bachelor's,Married,Austin,TX,Premium Checking,18000,680,4,Email,Moderate,High
+CUST005,Robert,Wilson,52,Male,95000,Operations Manager,Bachelor's,Divorced,Seattle,WA,Business Checking,45000,740,8,Email,Conservative,Low
+CUST006,Lisa,Anderson,39,Female,85000,Data Scientist,PhD,Single,Boston,MA,Premium Checking,32000,780,6,Email,Aggressive,High
+CUST007,David,Martinez,41,Male,110000,Investment Banker,MBA,Married,Miami,FL,Private Banking,200000,820,15,Phone,Aggressive,Medium
+CUST008,Jennifer,Taylor,26,Female,45000,Teacher,Bachelor's,Single,Denver,CO,Standard Checking,5200,650,2,SMS,Conservative,Medium
+CUST009,Christopher,Thomas,37,Male,78000,Sales Director,Bachelor's,Married,Phoenix,AZ,Premium Checking,22000,710,7,Email,Moderate,High
+CUST010,Amanda,Garcia,33,Female,62000,HR Manager,Master's,Married,Portland,OR,Standard Checking,12000,690,4,Email,Conservative,High

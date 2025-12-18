@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/extractors/persona_extractor.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.1, 0.2, 0.3, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 'age', 'behavioral', 'brand_loyalty', 'brand_preferences', 'calculated', 'channel_preferences', 'chat_logs', 'communication_style', 'complex', 'content_preferences', 'demographic', 'derivation_method', 'derived', 'documents', 'education', 'ethnicity', 'family_size', 'gender', 'goals', 'hobbies', 'income', 'inferred', 'interests', 'language', 'lifestyle', 'location', 'marital_status', 'motivations', 'occupation', 'online_activity', 'pain_points', 'preference', 'priorities', 'product_preferences', 'purchase_behavior', 'shopping_frequency', 'social_media_usage', 'sources_analyzed', 'structured_data', 'values']

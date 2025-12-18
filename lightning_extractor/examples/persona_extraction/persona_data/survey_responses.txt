@@ -1,0 +1,67 @@
+CUSTOMER SATISFACTION SURVEY RESPONSES
+Banking Services Feedback - 2024
+
+=== CUSTOMER CUST001 - John Smith ===
+Q: How satisfied are you with our digital banking services?
+A: Very satisfied. The mobile app is intuitive and I love the real-time notifications.
+
+Q: What banking features do you use most frequently?
+A: Mobile check deposit, bill pay, and investment tracking. I rarely visit branches anymore.
+
+Q: What improvements would you like to see?
+A: Better integration with budgeting tools and more detailed spending analytics.
+
+Q: How do you prefer to receive financial advice?
+A: Through the app with personalized recommendations based on my spending patterns.
+
+=== CUSTOMER CUST002 - Sarah Johnson ===
+Q: How satisfied are you with our digital banking services?
+A: Satisfied overall, but would like more customization options for the dashboard.
+
+Q: What banking features do you use most frequently?
+A: Online banking, mobile payments, and savings goal tracking.
+
+Q: What improvements would you like to see?
+A: Better rewards program and more educational content about investing.
+
+Q: How do you prefer to receive financial advice?
+A: Email newsletters with tips and occasional webinars.
+
+=== CUSTOMER CUST004 - Emily Davis ===
+Q: How satisfied are you with our digital banking services?
+A: Very satisfied. The security features give me peace of mind.
+
+Q: What banking features do you use most frequently?
+A: Bill pay, mobile deposits, and account alerts.
+
+Q: What improvements would you like to see?
+A: Family budgeting tools and better integration with healthcare payment systems.
+
+Q: How do you prefer to receive financial advice?
+A: Through secure messages in the app, especially about healthcare savings accounts.
+
+=== CUSTOMER CUST006 - Lisa Anderson ===
+Q: How satisfied are you with our digital banking services?
+A: Extremely satisfied. The advanced features match my technical background.
+
+Q: What banking features do you use most frequently?
+A: API access for personal finance tracking, advanced investment tools, and data export features.
+
+Q: What improvements would you like to see?
+A: More sophisticated analytics and machine learning-based insights.
+
+Q: How do you prefer to receive financial advice?
+A: Data-driven reports and algorithmic recommendations through the platform.
+
+=== CUSTOMER CUST008 - Jennifer Taylor ===
+Q: How satisfied are you with our digital banking services?
+A: Satisfied, but sometimes find the interface overwhelming.
+
+Q: What banking features do you use most frequently?
+A: Basic checking, savings, and student loan management.
+
+Q: What improvements would you like to see?
+A: Simplified interface and better educational resources for young professionals.
+
+Q: How do you prefer to receive financial advice?
+A: Short, easy-to-understand tips via SMS or app notifications.

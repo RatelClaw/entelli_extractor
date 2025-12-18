@@ -1,0 +1,11 @@
+patient_id,first_name,last_name,age,gender,insurance_type,chronic_conditions,primary_care_visits_year,specialist_visits_year,emergency_visits_year,preferred_appointment_time,communication_preference,health_goals,fitness_level,medication_adherence
+PAT001,Maria,Rodriguez,42,Female,PPO,Diabetes Type 2,4,6,1,Morning,Email,Weight Management,Moderate,High
+PAT002,James,Wilson,35,Male,HMO,None,2,1,0,Evening,SMS,Preventive Care,High,N/A
+PAT003,Linda,Chen,58,Female,Medicare,Hypertension,6,8,2,Afternoon,Phone,Blood Pressure Control,Low,Medium
+PAT004,Robert,Johnson,29,Male,High Deductible,Asthma,3,4,1,Morning,App Notification,Fitness Improvement,High,High
+PAT005,Patricia,Davis,67,Female,Medicare Advantage,Arthritis,8,12,3,Morning,Phone,Pain Management,Low,Medium
+PAT006,Michael,Brown,45,Male,PPO,High Cholesterol,3,2,0,Lunch Time,Email,Heart Health,Moderate,High
+PAT007,Susan,Miller,51,Female,HMO,Anxiety,4,6,0,Afternoon,Email,Mental Wellness,Moderate,High
+PAT008,David,Garcia,33,Male,PPO,None,1,0,0,Evening,SMS,General Wellness,High,N/A
+PAT009,Karen,Anderson,39,Female,HMO,Migraines,5,8,2,Morning,Email,Headache Prevention,Moderate,Medium
+PAT010,Thomas,Taylor,62,Male,Medicare,COPD,10,15,4,Morning,Phone,Breathing Improvement,Low,High
