@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/api/middleware.py
+# hypothesis_version: 6.141.1
+
+[100, 1000, 1024, '../', '..\\', '/health', '1; mode=block', '60', '<script', 'Bearer ', 'DENY', 'PATCH', 'POST', 'PUT', 'Permissions-Policy', 'Referrer-Policy', 'Request completed', 'Request failed', 'Request started', 'Retry-After', 'X-Frame-Options', 'X-Process-Time', 'X-RateLimit-Limit', 'X-RateLimit-Reset', 'X-Request-ID', 'X-XSS-Protection', 'api_key:', 'application/json', 'authorization', 'client_ip', 'content-length', 'content-type', 'content_length', 'data:', 'error', 'error_type', 'javascript:', 'limit', 'method', 'multipart/form-data', 'nosniff', 'process_time', 'remaining', 'request_id', 'reset_time', 'response_size', 'status_code', 'unknown', 'url', 'user-agent', 'user_agent']

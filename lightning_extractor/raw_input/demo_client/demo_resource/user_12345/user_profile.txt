@@ -1,0 +1,28 @@
+User Profile: John Smith (user_12345)
+
+Personal Information:
+- Age: 34 years old
+- Location: San Francisco, CA
+- Occupation: Software Engineer at a tech startup
+- Education: Bachelor's in Computer Science
+
+Banking Behavior:
+- Primary account holder for 5 years
+- Regular direct deposit from employer
+- Uses mobile banking frequently
+- Maintains healthy account balance
+- Good credit history with score of 750
+
+Lifestyle:
+- Tech-savvy professional
+- Enjoys traveling and exploring new technologies
+- Interested in investment opportunities
+- Values convenience and digital solutions
+- Environmentally conscious (prefers paperless options)
+
+Financial Profile:
+- Annual income: $95,000
+- Moderate risk tolerance for investments
+- Actively saving for retirement and home purchase
+- Maintains emergency fund
+- Uses credit responsibly

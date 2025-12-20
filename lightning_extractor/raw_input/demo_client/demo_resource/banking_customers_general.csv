@@ -1,0 +1,5 @@
+user_id,name,age,email,occupation,location,account_balance,account_type,credit_score,annual_income
+user_12345,John Smith,34,john.smith@email.com,Software Engineer,San Francisco,25000,Checking,750,95000
+user_67890,Sarah Johnson,28,sarah.j@email.com,Marketing Manager,New York,18000,Savings,720,75000
+user_11111,Mike Davis,45,mike.davis@email.com,Doctor,Chicago,45000,Premium,800,150000
+user_22222,Lisa Chen,31,lisa.chen@email.com,Teacher,Seattle,12000,Checking,680,55000

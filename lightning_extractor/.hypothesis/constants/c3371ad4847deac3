@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/unstructured/parser.py
+# hypothesis_version: 6.141.1
+
+['#', '.doc', '.docx', '.markdown', '.md', '.pdf', '.txt', '/Author', '/Creator', '/Subject', '/Title', 'author', 'basic_fallback', 'body', 'chat_message', 'content', 'cp1252', 'created', 'creator', 'data', 'encoding', 'entities', 'file_path', 'format', 'format_hint', 'header_count', 'header_level', 'id', 'index', 'latin-1', 'line_count', 'markdown', 'message', 'message_count', 'messages', 'modified', 'msg', 'page', 'paragraph', 'paragraph_count', 'parser', 'processed_data', 'processing_hint', 'r', 'rb', 'section', 'section_count', 'sender', 'source_id', 'source_type', 'subject', 'table_index', 'text', 'timestamp', 'title', 'type', 'user', 'user_id', 'utf-16', 'utf-8']

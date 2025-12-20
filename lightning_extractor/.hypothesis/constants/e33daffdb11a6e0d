@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/core/circuit_breaker.py
+# hypothesis_version: 6.141.1
+
+[0.0, 10.0, 30.0, 'TIMEOUT', 'config', 'failure_count', 'failure_rate', 'failure_threshold', 'last_failure_time', 'last_success_time', 'name', 'recovery_timeout', 'state', 'success_count', 'success_threshold', 'timeout', 'total_calls', 'total_failures', 'total_successes']

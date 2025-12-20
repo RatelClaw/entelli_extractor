@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/api/auth.py
+# hypothesis_version: 6.141.1
+
+[100, 100000, ',', '60', 'API key is inactive', 'API key is required', 'Bearer', 'Development Key', 'HS256', 'Invalid API key', 'PyJWT not installed', 'Retry-After', 'Token has expired', 'Unknown', 'WWW-Authenticate', 'access', 'active', 'created_at', 'dev-key-12345', 'exp', 'extract', 'general', 'limit', 'name', 'permissions', 'rate_limit', 'refresh', 'remaining', 'reset_time', 'status', 'stream', 'true', 'type']

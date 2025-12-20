@@ -1,0 +1,70 @@
+{
+  "survey_responses": [
+    {
+      "respondent_id": "resp_001",
+      "demographics": {
+        "age_range": "25-34",
+        "income_bracket": "$60K-$80K", 
+        "education": "Bachelor's Degree",
+        "location": "Urban",
+        "family_status": "Single"
+      },
+      "lifestyle_questions": {
+        "work_life_balance": "Very Important",
+        "technology_adoption": "Early Adopter",
+        "environmental_consciousness": "Moderately Important",
+        "health_fitness_priority": "High Priority",
+        "social_media_usage": "Daily Active User"
+      },
+      "purchasing_behavior": {
+        "research_before_buying": "Always",
+        "brand_loyalty": "Moderate",
+        "price_vs_quality": "Quality over Price",
+        "online_vs_instore": "Prefer Online",
+        "impulse_purchases": "Rarely"
+      },
+      "goals_motivations": {
+        "career_goals": ["Skill Development", "Leadership Role", "Work-Life Balance"],
+        "financial_goals": ["Emergency Fund", "Investment Portfolio", "Home Ownership"],
+        "personal_goals": ["Fitness", "Travel", "Learning New Skills"],
+        "pain_points": ["Time Management", "Information Overload", "Decision Fatigue"]
+      }
+    },
+    {
+      "respondent_id": "resp_002", 
+      "demographics": {
+        "age_range": "35-44",
+        "income_bracket": "$80K-$120K",
+        "education": "Master's Degree", 
+        "location": "Suburban",
+        "family_status": "Married with Children"
+      },
+      "lifestyle_questions": {
+        "work_life_balance": "Extremely Important",
+        "technology_adoption": "Mainstream Adopter",
+        "environmental_consciousness": "Very Important",
+        "health_fitness_priority": "Medium Priority",
+        "social_media_usage": "Weekly User"
+      },
+      "purchasing_behavior": {
+        "research_before_buying": "Usually",
+        "brand_loyalty": "High",
+        "price_vs_quality": "Balance Both",
+        "online_vs_instore": "Mixed Preference",
+        "impulse_purchases": "Sometimes"
+      },
+      "goals_motivations": {
+        "career_goals": ["Stability", "Family Time", "Meaningful Work"],
+        "financial_goals": ["Children's Education", "Retirement Planning", "Family Security"],
+        "personal_goals": ["Family Activities", "Community Involvement", "Personal Growth"],
+        "pain_points": ["Balancing Responsibilities", "Financial Planning", "Time Scarcity"]
+      }
+    }
+  ],
+  "survey_metadata": {
+    "survey_name": "Consumer Lifestyle and Preferences Study 2024",
+    "total_responses": 2,
+    "completion_rate": "95%",
+    "survey_date": "January 2024"
+  }
+}

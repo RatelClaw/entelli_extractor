@@ -1,388 +1,427 @@
-# Persona Extraction User Guide
+# Persona Extraction User Guide - User Data Isolation System
 
-This guide provides step-by-step instructions for using the Lightning Data Extractor's persona extraction capabilities with the provided examples.
+This guide provides step-by-step instructions for using the Lightning Data Extractor's **new User Data Isolation and Flexible Processing System** for persona extraction with the latest requirements.
 
 ## 📋 Overview
 
-The persona extraction feature analyzes multiple data sources to build comprehensive customer or patient personas. This demo includes examples for:
+The persona extraction feature now supports **flexible data isolation** with two processing modes:
 
-- **Banking Sector**: Customer demographics, transaction patterns, preferences, and behavioral insights
-- **Healthcare Sector**: Patient profiles, health preferences, care utilization, and engagement patterns
+- **User-Isolated Processing**: Processes only data specific to a user_id (when provided)
+- **General Processing**: Processes all available data for comprehensive analysis
+- **Automatic Fallback**: Gracefully falls back to general processing when user data doesn't exist
+
+### Key Features
+
+✅ **Minimal Request Parameters**: Only `extraction_intent` and `desired_output` required  
+✅ **Optional User Isolation**: Add `user_id` for user-specific processing  
+✅ **Hierarchical Data Organization**: `raw_input/{client_id}/{resource_id}/{user_id}/`  
+✅ **Multi-Format Support**: CSV, JSON, PDF, TXT files  
+✅ **Sector Filtering**: Banking, healthcare, finance sector validation  
+✅ **Quality Evaluation**: Built-in quality scoring and feedback loops  
+✅ **Real-Time Streaming**: Intermediate results with progress tracking  
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
 1. **Python 3.8+** installed on your system
-2. **Lightning Data Extractor** properly installed and configured
-3. **OpenRouter API key** configured (see Configuration section)
+2. **Lightning Data Extractor** properly installed
+3. **Required Python packages**: pandas, pydantic
 
-### Step 1: Start the Lightning Data Extractor API
+### **Option 1: Run as FastAPI Streaming API (Recommended for Production)**
 
-Navigate to the Lightning Data Extractor directory and start the FastAPI server:
-
+**Start the FastAPI Server (ONLY ONCE - runs all endpoints):**
 ```bash
 cd lightning_extractor
 python -m uvicorn src.lightning_extractor.api.app:app --reload --host 0.0.0.0 --port 8000
 ```
 
-The API will be available at: `http://localhost:8000`
+**Access the API:**
+- **Swagger UI**: `http://localhost:8000/docs`
+- **Persona Endpoints**: `/api/v1/persona/*`
+- **Health Check**: `http://localhost:8000/api/v1/persona/health`
 
-You can verify it's running by visiting: `http://localhost:8000/docs` (Swagger UI)
+**Upload Files and Extract Personas:**
+1. Go to `http://localhost:8000/docs`
+2. Use `/api/v1/persona/upload` to upload CSV/JSON/PDF files
+3. Use `/api/v1/persona/extract` to create extraction requests
+4. Use `/api/v1/persona/stream/{request_id}` to stream real-time results
 
-**If Swagger UI shows a blank page:**
-1. Try hard refresh: `Ctrl+F5` (Windows) or `Cmd+Shift+R` (Mac)
-2. Clear browser cache and try again
-3. Try a different browser (Chrome, Firefox, Safari)
-4. Use the API directly with curl commands (see examples below)
+**See detailed API instructions**: [API_QUICKSTART.md](../API_QUICKSTART.md)
 
-### Step 2: Run the Persona Extraction Demo
+### **Option 2: Run as Python Scripts (Good for Testing)**
 
-Navigate to the persona extraction example directory:
-
+**Navigate to Lightning Extractor Directory:**
 ```bash
-cd lightning_extractor/examples/persona_extraction
+cd lightning_extractor
 ```
 
-Run all demos:
+**Run the Complete Demo:**
 ```bash
-python persona_extraction_demo.py
+python examples/persona_extraction_demo.py
 ```
 
-Or run specific sector demos:
+**Run Individual Component Demos:**
 ```bash
-# Banking sector only
-python persona_extraction_demo.py banking
+# Simple Request Handler Demo
+python examples/simple_request_handler_demo.py
 
-# Healthcare sector only
-python persona_extraction_demo.py healthcare
+# Processing Mode Selector Demo  
+python examples/processing_mode_selector_demo.py
 ```
 
-## 📊 Sample Data Overview
+### Step 3: Expected Output
 
-### Banking Sector Data
+The demo will show:
+```
+================================================================================
+PERSONA EXTRACTION DEMO - User Data Isolation System
+================================================================================
 
-Located in `persona_data/`:
+1. Components initialized:
+   - SimpleRequestHandler: demo_client/demo_resource
+   - FlexibleDataLoader: demo_client/demo_resource
 
-1. **banking_customers.csv**: Customer demographics, account information, and basic preferences
-   - 10 sample customers with varied profiles
-   - Fields: age, income, occupation, account type, credit score, etc.
+2. Persona extraction schema defined:
+   - Required fields: ['name', 'age', 'user_persona', 'user_context']
+   - Optional fields: ['email', 'occupation', 'location', 'key_interests', 'financial_profile']
+   - Derived fields: ['age_category', 'user_income_usd']
 
-2. **transaction_history.json**: Transaction patterns and spending behavior
-   - Transaction details with categories and merchants
-   - Spending pattern analysis and trends
+============================================================
+DEMO 1: User-Isolated Persona Extraction
+============================================================
 
-3. **customer_preferences.pdf**: Behavioral preferences and communication patterns
-   - Detailed behavioral profiles for key customers
-   - Communication and product preferences
-
-4. **survey_responses.txt**: Customer satisfaction and feature preferences
-   - Survey responses about digital banking satisfaction
-   - Feature usage patterns and improvement suggestions
-
-### Healthcare Sector Data
-
-1. **healthcare_patients.csv**: Patient demographics and health information
-   - 10 sample patients with varied health profiles
-   - Fields: age, insurance, conditions, visit patterns, preferences
-
-2. **healthcare_preferences.json**: Patient preferences and wellness program data
-   - Detailed preference profiles for lifestyle and care
-   - Wellness program participation and engagement
-
-## 🔧 Configuration
-
-### Environment Variables
-
-Create a `.env` file in the `lightning_extractor/` directory:
-
-```env
-# OpenRouter Configuration (Required)
-OPENROUTER_API_KEY=your_openrouter_api_key_here
-
-# Optional: Model Selection
-OPENROUTER_DEFAULT_MODEL=anthropic/claude-3-haiku
-OPENROUTER_EMBEDDING_MODEL=text-embedding-ada-002
-
-# Optional: Performance Settings
-MAX_PROCESSING_TIME=30
-ENABLE_CACHING=true
-PARALLEL_PROCESSING=true
-
-# Optional: Vector Store (ChromaDB)
-CHROMA_PERSIST_DIRECTORY=./chroma_db
-CHROMA_COLLECTION_NAME=persona_extraction
-
-# Optional: Redis Cache
-REDIS_URL=redis://localhost:6379
-CACHE_TTL=3600
+✅ User-isolated processing: Loaded 2 files for user_12345
+✅ General processing: Loaded 3 files for all users
+✅ Error handling: Graceful fallback for non-existent users
+✅ Data organization: Hierarchical structure working correctly
+✅ Multi-format parsing: CSV, JSON, and TXT files processed
 ```
 
-### Getting OpenRouter API Key
+## 📊 Sample Data Structure
 
-1. Visit [OpenRouter.ai](https://openrouter.ai/)
-2. Sign up for an account
-3. Navigate to the API Keys section
-4. Generate a new API key
-5. Add it to your `.env` file
+The demo includes pre-created sample data in the hierarchical structure:
 
-## 📡 API Usage
+```
+lightning_extractor/
+├── raw_input/
+│   └── demo_client/
+│       └── demo_resource/
+│           ├── user_12345/                    # User-specific data
+│           │   ├── banking_customer_data.csv
+│           │   ├── banking_preferences.json
+│           │   └── user_profile.txt
+│           └── banking_customers_general.csv  # General data
+```
 
-### Swagger UI Endpoints
+### Sample Data Files
 
-If Swagger UI is working at `http://localhost:8000/docs`, you can test these endpoints directly:
+1. **banking_customer_data.csv**: User-specific customer demographics
+   ```csv
+   user_id,name,age,email,occupation,location,account_balance,account_type,credit_score,annual_income
+   user_12345,John Smith,34,john.smith@email.com,Software Engineer,San Francisco,25000,Checking,750,95000
+   ```
 
-1. **POST /api/v1/extract** - Create extraction request
-2. **GET /api/v1/extract/{request_id}/status** - Check status  
-3. **GET /api/v1/extract/{request_id}/stream** - Stream results
-4. **GET /health** - Health check
+2. **banking_preferences.json**: User preferences and interests
+   ```json
+   {
+     "user_id": "user_12345",
+     "preferences": {
+       "communication_channel": "email",
+       "investment_risk_tolerance": "moderate",
+       "mobile_banking": true
+     },
+     "interests": ["technology", "investing", "travel"],
+     "financial_goals": ["retirement_planning", "home_purchase"]
+   }
+   ```
 
-### Direct API Calls
+3. **user_profile.txt**: Detailed user profile information
 
-You can also make direct API calls to the extraction endpoint:
+## 🔧 API Usage with New System
 
-#### Banking Persona Extraction
+### Simple Request Structure
 
-```bash
-curl -X POST "http://localhost:8000/api/v1/extract" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "extraction_intent": "persona",
-    "target_sector": "finance",
-    "extraction_instructions": "Extract comprehensive customer personas focusing on demographics, financial behavior, digital engagement, and communication preferences.",
-    "desired_output_schema": {
-      "customer_id": "string",
-      "demographic_profile": {
-        "age_group": "string",
-        "income_bracket": "string",
-        "occupation_category": "string"
-      },
-      "financial_behavior": {
-        "spending_personality": "string",
-        "investment_risk_tolerance": "string"
-      },
-      "persona_segment": "string"
+The new system uses **minimal parameters** for easy integration:
+
+```python
+from lightning_extractor.core import (
+    SimpleRequestHandler,
+    SimpleExtractionRequest,
+    DesiredOutputSchema,
+    FieldSpec,
+    DerivedFieldSpec
+)
+
+# Define what you want to extract
+desired_output = DesiredOutputSchema(
+    required_fields={
+        "name": FieldSpec(description="Person's full name", data_type="string"),
+        "age": FieldSpec(description="Person's age in years", data_type="integer"),
+        "user_persona": FieldSpec(description="User persona classification", data_type="string")
     },
-    "data_sources": {
-      "structured_sources": [
-        {
-          "source_id": "banking_customers",
-          "source_type": "csv",
-          "file_path": "./persona_data/banking_customers.csv"
-        }
-      ]
+    optional_fields={
+        "email": FieldSpec(description="Email address", data_type="string"),
+        "occupation": FieldSpec(description="Job title", data_type="string")
+    },
+    derived_fields={
+        "age_category": DerivedFieldSpec(
+            description="Age category",
+            calculation="'adult' if age >= 18 else 'minor'",
+            source_fields=["age"],
+            data_type="string"
+        )
     }
-  }'
+)
+
+# Create simple request
+request = SimpleExtractionRequest(
+    extraction_intent="persona",
+    desired_output=desired_output,
+    user_id="user_12345",  # Optional - for user-specific processing
+    sector="banking"       # Optional - for sector filtering
+)
+
+# Process request
+handler = SimpleRequestHandler()
+async for result in handler.process_request(request):
+    print(f"Status: {result.status}, Quality: {result.quality_score}")
+    if result.is_final:
+        print(f"Final result: {result.data}")
 ```
 
-#### Healthcare Persona Extraction
+### Processing Modes
+
+The system automatically selects the appropriate processing mode:
+
+1. **User-Isolated Mode** (`user_id` provided + user data exists):
+   ```python
+   request = SimpleExtractionRequest(
+       extraction_intent="persona",
+       desired_output=schema,
+       user_id="user_12345"  # Will process only this user's data
+   )
+   ```
+
+2. **General Mode** (no `user_id` provided):
+   ```python
+   request = SimpleExtractionRequest(
+       extraction_intent="persona", 
+       desired_output=schema
+       # Will process all available data
+   )
+   ```
+
+3. **Fallback Mode** (`user_id` provided but no user data):
+   ```python
+   request = SimpleExtractionRequest(
+       extraction_intent="persona",
+       desired_output=schema,
+       user_id="nonexistent_user"  # Will fallback to general processing with warning
+   )
+   ```
+
+## 🎯 Adding Your Own Data
+
+### Step 1: Create Directory Structure
 
 ```bash
-curl -X POST "http://localhost:8000/api/v1/extract" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "extraction_intent": "persona",
-    "target_sector": "healthcare",
-    "extraction_instructions": "Extract comprehensive patient personas focusing on health profile, lifestyle preferences, and digital health adoption.",
-    "desired_output_schema": {
-      "patient_id": "string",
-      "health_profile": {
-        "age_group": "string",
-        "chronic_conditions": "array",
-        "care_utilization_level": "string"
-      },
-      "lifestyle_preferences": {
-        "fitness_level": "string",
-        "dietary_preferences": "array"
-      },
-      "patient_segment": "string"
-    },
-    "data_sources": {
-      "structured_sources": [
-        {
-          "source_id": "healthcare_patients",
-          "source_type": "csv",
-          "file_path": "./persona_data/healthcare_patients.csv"
-        }
-      ]
-    }
-  }'
+# For user-specific data
+mkdir -p raw_input/your_client/your_resource/your_user_id
+
+# For general data  
+mkdir -p raw_input/your_client/your_resource
 ```
 
-### Streaming Response Format
+### Step 2: Add Data Files
 
-The API returns streaming JSON responses. Each line contains a result object:
+**Supported formats**: CSV, JSON, PDF, TXT, DOCX, Markdown
 
-```json
-{
-  "request_id": "req_123456789",
-  "data": {
-    "CUST001": {
-      "demographic_profile": {
-        "age_group": "30-40",
-        "income_bracket": "Upper Middle",
-        "occupation_category": "Technology"
-      },
-      "financial_behavior": {
-        "spending_personality": "Tech-Savvy Spender",
-        "investment_risk_tolerance": "Moderate"
-      },
-      "persona_segment": "Digital Native Professional"
-    }
-  },
-  "confidence": {
-    "CUST001": 0.85
-  },
-  "is_complete": false,
-  "timestamp": "2024-01-15T10:30:00Z"
-}
-```
-
-## 🎯 Customization Guide
-
-### Adding Your Own Data
-
-1. **Structured Data (CSV/JSON)**:
-   - Place CSV files in the `persona_data/` directory
-   - Update the `file_path` in your request
-   - Ensure proper column headers and data types
-
-2. **Unstructured Data (PDF/TXT)**:
-   - Add PDF or text files to `persona_data/`
-   - Include processing hints for better extraction
-
-3. **Chat Data (JSON)**:
-   - Format as JSON with conversation or interaction data
-   - Include context about the data format
-
-### Customizing Output Schema
-
-Modify the `desired_output_schema` in your request to include fields specific to your use case:
-
-```json
-{
-  "desired_output_schema": {
-    "customer_id": "string",
-    "custom_segment": "string",
-    "behavioral_traits": {
-      "risk_appetite": "string",
-      "technology_adoption": "string",
-      "communication_style": "string"
-    },
-    "predictive_insights": {
-      "churn_risk": "string",
-      "upsell_opportunities": "array",
-      "next_best_action": "string"
-    }
-  }
-}
-```
-
-### Sector-Specific Customization
-
-#### Banking/Finance Sector
-- Focus on financial behavior, risk tolerance, product preferences
-- Include transaction patterns and investment interests
-- Consider regulatory compliance requirements
-
-#### Healthcare Sector
-- Emphasize health conditions, care preferences, wellness goals
-- Include technology comfort and digital health adoption
-- Consider privacy and HIPAA compliance
-
-#### Retail Sector
-- Focus on shopping behavior, brand preferences, seasonal patterns
-- Include channel preferences and loyalty indicators
-- Consider purchase history and product affinity
-
-### Advanced Extraction Instructions
-
-Customize the `extraction_instructions` for specific insights:
-
-```json
-{
-  "extraction_instructions": "
-    Extract personas with focus on:
-    1. Demographic segmentation for targeted marketing
-    2. Behavioral patterns for personalization
-    3. Communication preferences for engagement optimization
-    4. Risk indicators for proactive intervention
-    5. Cross-sell and upsell opportunities
-    
-    Derive actionable insights for:
-    - Customer journey optimization
-    - Product recommendation engines
-    - Churn prevention strategies
-    - Personalized communication campaigns
-  "
-}
-```
-
-## 🔍 Monitoring and Troubleshooting
-
-### Health Check
-
-Verify the API is running:
 ```bash
-curl http://localhost:8000/health
+# User-specific files
+cp your_user_data.csv raw_input/your_client/your_resource/your_user_id/
+cp user_preferences.json raw_input/your_client/your_resource/your_user_id/
+
+# General files
+cp general_data.csv raw_input/your_client/your_resource/
 ```
 
-### Logs and Debugging
+### Step 3: Update Request
 
-1. **API Logs**: Check the console where you started the API server
-2. **Request Validation**: Use the Swagger UI at `http://localhost:8000/docs`
-3. **Data Issues**: Verify file paths and data formats in your requests
+```python
+handler = SimpleRequestHandler(
+    base_data_path="raw_input",
+    client_id="your_client", 
+    resource_id="your_resource"
+)
 
-### Common Issues
+request = SimpleExtractionRequest(
+    extraction_intent="persona",
+    desired_output=your_schema,
+    user_id="your_user_id"  # Optional
+)
+```
 
-1. **Connection Refused**: Ensure the API server is running on port 8000
-2. **File Not Found**: Check file paths are relative to the API server's working directory
-3. **OpenRouter Errors**: Verify your API key is valid and has sufficient credits
-4. **Slow Processing**: Large files may take time; monitor the streaming responses
+## 🔍 Data Validation and Monitoring
 
-### Performance Optimization
+### Check Data Availability
 
-1. **Caching**: Enable Redis caching for faster repeated extractions
-2. **Parallel Processing**: Use multiple data sources for concurrent processing
-3. **File Size**: For large files (>10MB), the system automatically uses RAG processing
-4. **Model Selection**: Choose appropriate models based on speed vs. accuracy needs
+```python
+from lightning_extractor.core import FlexibleDataLoader
+
+loader = FlexibleDataLoader(
+    base_data_path="raw_input",
+    client_id="your_client",
+    resource_id="your_resource"
+)
+
+# Check what data is available
+user_info = loader.get_data_path_info("user_12345")
+print(f"User data path: {user_info['path']}")
+print(f"Data exists: {user_info['exists']}")
+
+general_info = loader.get_data_path_info()
+print(f"General data path: {general_info['path']}")
+print(f"Data exists: {general_info['exists']}")
+```
+
+### Validate Data Before Processing
+
+```python
+# Create processing context
+context = handler.mode_selector.create_processing_context(request, mode)
+
+# Validate data availability
+validation = await loader.validate_data_availability(context)
+print(f"Data available: {validation['data_available']}")
+print(f"File count: {validation['file_count']}")
+print(f"Issues: {validation['issues']}")
+```
 
 ## 📈 Expected Results
 
-### Banking Sector Personas
+### User-Isolated Processing
+- **Data Sources**: Only files from `raw_input/{client_id}/{resource_id}/{user_id}/`
+- **Processing Mode**: `user_isolated`
+- **Use Case**: Personalized analysis, privacy-compliant processing
 
-Typical persona segments generated:
-- **Digital Native Professional**: Tech-savvy, high income, mobile-first
-- **Traditional High-Value**: Older, wealthy, prefers personal service
-- **Young Professional**: Early career, growth-focused, price-sensitive
-- **Family-Oriented Saver**: Conservative, stability-focused, long-term planning
+### General Processing  
+- **Data Sources**: All files from `raw_input/{client_id}/{resource_id}/` (including subdirectories)
+- **Processing Mode**: `general`
+- **Use Case**: Comprehensive analysis, population-level insights
 
-### Healthcare Sector Personas
+### Quality Evaluation
+- **Quality Scores**: 0.0 to 1.0 based on required field extraction success
+- **Intermediate Results**: Streamed during processing with progress indicators
+- **Final Output**: Released only when quality thresholds are met
 
-Typical patient segments generated:
-- **Tech-Enabled Health Manager**: High digital adoption, proactive care
-- **Traditional Care Seeker**: Prefers in-person visits, phone communication
-- **Chronic Condition Manager**: High utilization, medication-focused
-- **Wellness Enthusiast**: Prevention-focused, fitness-oriented
+## 🔄 Advanced Features
 
-## 🔄 Next Steps
+### Derived Field Calculations
 
-1. **Experiment with Different Data**: Add your own datasets to see how personas change
-2. **Refine Output Schema**: Customize the schema for your specific business needs
-3. **Integration**: Use the API in your applications for real-time persona generation
-4. **Scaling**: Deploy the system in production for large-scale persona extraction
+```python
+derived_fields = {
+    "bmi": DerivedFieldSpec(
+        description="Body Mass Index",
+        calculation="weight / (height ** 2)",
+        source_fields=["weight", "height"],
+        data_type="float"
+    ),
+    "full_name": DerivedFieldSpec(
+        description="Full name",
+        calculation="f'{first_name} {last_name}'",
+        source_fields=["first_name", "last_name"], 
+        data_type="string"
+    )
+}
+```
+
+### Sector Filtering
+
+```python
+request = SimpleExtractionRequest(
+    extraction_intent="persona",
+    desired_output=schema,
+    sector="banking"  # Only processes banking-related files
+)
+```
+
+### Enhanced Tracking
+
+```python
+request = SimpleExtractionRequest(
+    extraction_intent="persona",
+    desired_output=schema,
+    user_id="user_12345",
+    session_id="session_abc123",
+    source_type="web_app",
+    event_id="login_event_456",
+    org_id="org_789"
+)
+```
+
+## 🔧 Troubleshooting
+
+### Common Issues
+
+1. **No Data Found**:
+   ```
+   Issues: ['No data files found']
+   ```
+   **Solution**: Check file paths and ensure data files exist in the correct directory structure.
+
+2. **User Data Not Found**:
+   ```
+   Warning: User data not found for user_id: xyz, using general data
+   ```
+   **Solution**: This is expected behavior - the system gracefully falls back to general processing.
+
+3. **File Parsing Errors**:
+   ```
+   Error parsing file xyz.csv: ...
+   ```
+   **Solution**: Check file format and encoding. The system continues processing other files.
+
+### Debug Mode
+
+Enable detailed logging:
+```python
+import logging
+logging.basicConfig(level=logging.DEBUG)
+```
+
+### Data Path Verification
+
+```python
+# Check if directories exist
+import os
+user_path = "raw_input/demo_client/demo_resource/user_12345"
+print(f"User directory exists: {os.path.exists(user_path)}")
+print(f"Files in directory: {os.listdir(user_path) if os.path.exists(user_path) else 'Directory not found'}")
+```
+
+## � Neext Steps
+
+1. **Run the Demo**: Start with `python examples/persona_extraction_demo.py`
+2. **Add Your Data**: Create your own data files in the hierarchical structure
+3. **Customize Schema**: Define your own `desired_output` schema
+4. **Integrate**: Use the `SimpleRequestHandler` in your applications
+5. **Scale**: Implement additional components like QualityEvaluator for production use
 
 ## 📞 Support
 
-For issues or questions:
-1. Check the API documentation at `http://localhost:8000/docs`
-2. Review the logs for error messages
-3. Ensure all dependencies are properly installed
-4. Verify your OpenRouter API key and credits
+The new system is designed to be **simple and self-contained**. If you encounter issues:
 
-## 🔐 Security Considerations
+1. **Check the Demo Output**: Run the demo to see expected behavior
+2. **Verify Data Structure**: Ensure files are in the correct hierarchical directories
+3. **Review Logs**: Enable debug logging to see detailed processing information
+4. **Test Components**: Use individual component demos to isolate issues
 
-1. **API Keys**: Never commit API keys to version control
-2. **Data Privacy**: Ensure compliance with data protection regulations
-3. **Access Control**: Implement proper authentication for production use
-4. **Data Handling**: Follow best practices for sensitive customer/patient data
+## 🔐 Security and Privacy
+
+The User Data Isolation system is designed with privacy in mind:
+
+- **Data Isolation**: User-specific data is processed separately when `user_id` is provided
+- **Hierarchical Organization**: Clear separation of user data in directory structure  
+- **Graceful Fallback**: No user data leakage when falling back to general processing
+- **Audit Trail**: Full tracking of processing modes and data sources used

@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/core/exceptions.py
+# hypothesis_version: 6.141.1
+
+['CIRCUIT_BREAKER_OPEN', 'PROCESSING_ERROR', 'RATE_LIMIT', 'SECTOR_MISMATCH', 'USER_DATA_NOT_FOUND']

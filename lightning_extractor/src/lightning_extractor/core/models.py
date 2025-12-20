@@ -7,7 +7,7 @@ for API communication and data persistence.
 
 from datetime import datetime
 from enum import Enum
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Union, AsyncIterator
 from pydantic import BaseModel, Field, field_validator
 import uuid
 
@@ -199,3 +199,125 @@ class ExtractionResult(BaseModel):
     sources_used: List[str] = Field(..., description="List of sources used")
     errors: List[str] = Field(default_factory=list, description="Any errors encountered")
     metadata: Dict[str, Any] = Field(default_factory=dict, description="Additional metadata")
+
+
+# Enhanced models for User Data Isolation feature
+
+class ProcessingMode(str, Enum):
+    """Processing modes for flexible data isolation."""
+    USER_ISOLATED = "user_isolated"
+    GENERAL = "general"
+    GENERAL_WITH_WARNING = "general_with_warning"
+    HYBRID = "hybrid"
+
+
+class FieldSpec(BaseModel):
+    """Specification for a field in desired output schema."""
+    description: str = Field(..., description="Field description")
+    data_type: str = Field(..., description="Expected data type")
+    validation_rules: Optional[List[str]] = Field(default_factory=list, description="Validation rules")
+
+
+class DerivedFieldSpec(BaseModel):
+    """Specification for a derived field calculation."""
+    description: str = Field(..., description="Field description")
+    calculation: str = Field(..., description="Calculation expression (e.g., 'weight / (height ** 2)')")
+    source_fields: List[str] = Field(..., description="Required source fields for calculation")
+    data_type: str = Field(..., description="Expected result data type")
+
+
+class DesiredOutputSchema(BaseModel):
+    """Schema defining required and optional output fields."""
+    required_fields: Dict[str, FieldSpec] = Field(..., description="Required output fields")
+    optional_fields: Dict[str, FieldSpec] = Field(default_factory=dict, description="Optional output fields")
+    derived_fields: Dict[str, DerivedFieldSpec] = Field(default_factory=dict, description="Derived field calculations")
+
+
+class SimpleExtractionRequest(BaseModel):
+    """Simple extraction request with minimal parameters and enhanced tracking."""
+    extraction_intent: str = Field(..., description="Type of extraction (persona, knowledge_graph, financial, etc.)")
+    desired_output: DesiredOutputSchema = Field(..., description="Schema defining required and optional output fields")
+    user_id: Optional[str] = Field(None, description="Optional user identifier for data isolation")
+    sector: Optional[str] = Field(None, description="Optional sector for validation and filtering")
+    
+    # Enhanced tracking identifiers
+    session_id: Optional[str] = Field(None, description="Session tracking for user interactions")
+    source_type: Optional[str] = Field(None, description="Source system type (web, mobile, api, etc.)")
+    event_id: Optional[str] = Field(None, description="Specific event or transaction identifier")
+    datetime_utc: Optional[datetime] = Field(None, description="Request timestamp")
+    org_id: Optional[str] = Field(None, description="Organization identifier for multi-tenant systems")
+    
+    @field_validator('extraction_intent')
+    @classmethod
+    def validate_extraction_intent(cls, v):
+        """Validate extraction intent values."""
+        allowed_intents = ['persona', 'knowledge_graph', 'financial', 'document_rag', 'custom']
+        if v not in allowed_intents:
+            raise ValueError(f"Invalid extraction intent: {v}. Allowed values: {allowed_intents}")
+        return v
+    
+    @field_validator('sector')
+    @classmethod
+    def validate_sector(cls, v):
+        """Validate sector values."""
+        if v is None:
+            return v
+        allowed_sectors = ['banking', 'healthcare', 'finance', 'education', 'retail', 'technology', 'general']
+        if v not in allowed_sectors:
+            raise ValueError(f"Invalid sector: {v}. Allowed values: {allowed_sectors}")
+        return v
+
+
+class QualityRequirements(BaseModel):
+    """Quality requirements for extraction processing."""
+    required_fields: List[str] = Field(..., description="List of required field names")
+    optional_fields: List[str] = Field(default_factory=list, description="List of optional field names")
+    minimum_score: float = Field(default=0.8, ge=0.0, le=1.0, description="Minimum quality threshold")
+    max_retry_attempts: int = Field(default=3, ge=1, le=10, description="Maximum re-processing attempts")
+
+
+class ProcessingContext(BaseModel):
+    """Enhanced processing context with tracking identifiers."""
+    request_id: str = Field(..., description="Unique request identifier")
+    extraction_intent: str = Field(..., description="Type of extraction to perform")
+    desired_output: DesiredOutputSchema = Field(..., description="Schema defining required and optional output fields")
+    user_id: Optional[str] = Field(None, description="User identifier for data isolation")
+    sector: Optional[str] = Field(None, description="Sector for validation and filtering")
+    processing_mode: ProcessingMode = Field(..., description="Selected processing mode")
+    quality_requirements: QualityRequirements = Field(..., description="Quality evaluation requirements")
+    created_at: datetime = Field(default_factory=datetime.utcnow, description="Context creation timestamp")
+    
+    # Enhanced tracking context
+    session_id: Optional[str] = Field(None, description="Session tracking identifier")
+    source_type: Optional[str] = Field(None, description="Source system type")
+    event_id: Optional[str] = Field(None, description="Event or transaction identifier")
+    datetime_utc: Optional[datetime] = Field(None, description="Original request timestamp")
+    org_id: Optional[str] = Field(None, description="Organization identifier")
+
+
+class ProcessingResult(BaseModel):
+    """Processing result with enhanced tracking and quality information."""
+    request_id: str = Field(..., description="Request identifier")
+    status: str = Field(..., description="Processing status (processing, intermediate, complete, failed)")
+    data: Dict[str, Any] = Field(..., description="Extracted or intermediate data")
+    quality_score: float = Field(..., ge=0.0, le=1.0, description="Quality score for the result")
+    is_final: bool = Field(..., description="Whether this is the final result")
+    processing_mode: ProcessingMode = Field(..., description="Processing mode used")
+    user_id: Optional[str] = Field(None, description="User identifier if applicable")
+    timestamp: datetime = Field(default_factory=datetime.utcnow, description="Result timestamp")
+    feedback: Optional[str] = Field(None, description="Feedback for quality improvement")
+    
+    # Enhanced tracking in results
+    session_id: Optional[str] = Field(None, description="Session tracking identifier")
+    source_type: Optional[str] = Field(None, description="Source system type")
+    event_id: Optional[str] = Field(None, description="Event or transaction identifier")
+    datetime_utc: Optional[datetime] = Field(None, description="Original request timestamp")
+    org_id: Optional[str] = Field(None, description="Organization identifier")
+    
+    # Additional quality and processing information
+    execution_time: Optional[float] = Field(None, ge=0.0, description="Processing time in seconds")
+    sources_used: List[str] = Field(default_factory=list, description="Data sources used in processing")
+    missing_required_fields: List[str] = Field(default_factory=list, description="Missing required fields")
+    populated_optional_fields: List[str] = Field(default_factory=list, description="Successfully populated optional fields")
+    retry_attempt: int = Field(default=1, ge=1, description="Current retry attempt number")
+    estimated_completion_time: Optional[datetime] = Field(None, description="Estimated completion time for intermediate results")

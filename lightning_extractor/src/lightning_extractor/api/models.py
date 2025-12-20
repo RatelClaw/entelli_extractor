@@ -15,7 +15,15 @@ from ..core.models import (
     FieldResult,
     ExtractionIntent,
     TargetSector,
-    PerformanceRequirements
+    PerformanceRequirements,
+    SimpleExtractionRequest,
+    ProcessingContext,
+    ProcessingResult,
+    ProcessingMode,
+    DesiredOutputSchema,
+    FieldSpec,
+    DerivedFieldSpec,
+    QualityRequirements
 )
 
 
@@ -199,5 +207,131 @@ class HealthCheckResponse(APIResponse):
                     "openrouter": "connected",
                     "vector_store": "connected"
                 }
+            }
+        }
+
+
+class SimpleExtractionRequestAPI(SimpleExtractionRequest):
+    """API version of SimpleExtractionRequest with additional validation and examples."""
+    
+    class Config:
+        """Pydantic configuration for API model."""
+        json_schema_extra = {
+            "example": {
+                "extraction_intent": "persona",
+                "desired_output": {
+                    "required_fields": {
+                        "name": {
+                            "description": "User's full name",
+                            "data_type": "string"
+                        },
+                        "user_persona": {
+                            "description": "User persona classification",
+                            "data_type": "string"
+                        },
+                        "user_context": {
+                            "description": "User context and background",
+                            "data_type": "string"
+                        },
+                        "user_income_usd": {
+                            "description": "User's annual income in USD",
+                            "data_type": "float"
+                        }
+                    },
+                    "optional_fields": {
+                        "occupation": {
+                            "description": "User's occupation",
+                            "data_type": "string"
+                        },
+                        "marital_status": {
+                            "description": "User's marital status",
+                            "data_type": "string"
+                        },
+                        "gender": {
+                            "description": "User's gender",
+                            "data_type": "string"
+                        },
+                        "key_interests": {
+                            "description": "User's key interests and hobbies",
+                            "data_type": "array"
+                        }
+                    },
+                    "derived_fields": {
+                        "bmi": {
+                            "description": "Body Mass Index calculated from height and weight",
+                            "calculation": "weight / (height ** 2)",
+                            "source_fields": ["weight", "height"],
+                            "data_type": "float"
+                        }
+                    }
+                },
+                "user_id": "user_12345",
+                "sector": "banking",
+                "session_id": "session_abc123",
+                "source_type": "web",
+                "event_id": "event_xyz789",
+                "datetime_utc": "2024-01-01T12:00:00Z",
+                "org_id": "org_456"
+            }
+        }
+
+
+class ProcessingResultAPI(APIResponse):
+    """API response for processing results with enhanced tracking."""
+    request_id: str = Field(..., description="Request identifier")
+    status: str = Field(..., description="Processing status")
+    data: Dict[str, Any] = Field(..., description="Extracted or intermediate data")
+    quality_score: float = Field(..., ge=0.0, le=1.0, description="Quality score")
+    is_final: bool = Field(..., description="Whether this is the final result")
+    processing_mode: ProcessingMode = Field(..., description="Processing mode used")
+    user_id: Optional[str] = Field(None, description="User identifier if applicable")
+    feedback: Optional[str] = Field(None, description="Quality improvement feedback")
+    
+    # Enhanced tracking
+    session_id: Optional[str] = Field(None, description="Session tracking identifier")
+    source_type: Optional[str] = Field(None, description="Source system type")
+    event_id: Optional[str] = Field(None, description="Event identifier")
+    datetime_utc: Optional[datetime] = Field(None, description="Original request timestamp")
+    org_id: Optional[str] = Field(None, description="Organization identifier")
+    
+    # Processing details
+    execution_time: Optional[float] = Field(None, description="Processing time in seconds")
+    sources_used: List[str] = Field(default_factory=list, description="Data sources used")
+    missing_required_fields: List[str] = Field(default_factory=list, description="Missing required fields")
+    populated_optional_fields: List[str] = Field(default_factory=list, description="Populated optional fields")
+    retry_attempt: int = Field(default=1, description="Current retry attempt")
+    estimated_completion_time: Optional[datetime] = Field(None, description="Estimated completion time")
+    
+    class Config:
+        """Pydantic configuration."""
+        json_schema_extra = {
+            "example": {
+                "success": True,
+                "message": "Processing completed successfully",
+                "timestamp": "2024-01-01T12:01:00Z",
+                "request_id": "req_12345",
+                "status": "complete",
+                "data": {
+                    "name": "John Doe",
+                    "user_persona": "Tech-savvy Professional",
+                    "user_context": "Software engineer with high income",
+                    "user_income_usd": 95000.0,
+                    "occupation": "Software Engineer",
+                    "bmi": 23.5
+                },
+                "quality_score": 0.95,
+                "is_final": True,
+                "processing_mode": "user_isolated",
+                "user_id": "user_12345",
+                "session_id": "session_abc123",
+                "source_type": "web",
+                "event_id": "event_xyz789",
+                "datetime_utc": "2024-01-01T12:00:00Z",
+                "org_id": "org_456",
+                "execution_time": 8.5,
+                "sources_used": ["user_data.csv", "preferences.json"],
+                "missing_required_fields": [],
+                "populated_optional_fields": ["occupation"],
+                "retry_attempt": 1
             }
         }

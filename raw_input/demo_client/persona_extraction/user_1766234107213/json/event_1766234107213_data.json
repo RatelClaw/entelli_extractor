@@ -1,0 +1,15 @@
+{
+  "name": "Sarah Johnson",
+  "age": 32,
+  "income": 85000,
+  "occupation": "Product Manager",
+  "location": "San Francisco",
+  "education": "MBA",
+  "interests": [
+    "technology",
+    "fitness",
+    "travel"
+  ],
+  "spending_habits": "tech-savvy spender",
+  "communication_preference": "email"
+}

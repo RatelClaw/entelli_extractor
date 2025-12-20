@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/query/analyzer.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.1, 0.2, 0.3, 0.5, 0.6, 0.8, 1.0, 1000, '=', '_id', '_key', 'account_id', 'code', 'customer_id', 'float', 'foreign_key_patterns', 'id', 'id_patterns', 'integer', 'key', 'label', 'name', 'name_patterns', 'profile_id', 'ref', 'reference', 'reference_patterns', 'string', 'text', 'title', 'user_id', 'varchar']

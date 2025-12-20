@@ -1,0 +1,27 @@
+# Core API and web framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# File processing
+PyPDF2>=3.0.0
+pandas>=2.0.0
+
+# LLM Providers (OpenRouter is preferred - gives access to multiple models)
+openai>=1.0.0  # Used for OpenRouter API compatibility
+groq>=0.4.0    # Backup option
+anthropic>=0.7.0  # Alternative option
+
+# Optional: Enhanced PDF processing
+# pypdf>=3.0.0
+# pdfplumber>=0.9.0
+
+# Optional: Enhanced text processing  
+# nltk>=3.8
+# spacy>=3.7.0
+
+# The lightning_extractor dependencies should already be installed
+# from the parent project's requirements

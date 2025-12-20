@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/data/metrics.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.001, 5.0, 60.0, 100, 1000, 1024, '<', '<=', '==', '>', '>=', 'Alert identifier', 'Alert message', 'CPU usage percentage', 'Current metric value', 'Disk read in MB/s', 'Disk write in MB/s', 'Memory used in MB', 'Name of the metric', 'Network sent in MB/s', 'Number of retries', 'Query identifier', 'Tables accessed', 'Target field name', 'Threshold value', 'active_alerts', 'active_queries', 'average_query_time', 'cache_hit_rate', 'cache_hits', 'collection_interval', 'cpu_percent', 'critical', 'error_rate', 'high', 'latest_snapshot', 'low', 'medium', 'memory_percent', 'moderate', 'queries_per_second', 'total_errors', 'total_queries']

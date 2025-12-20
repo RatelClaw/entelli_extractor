@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persona Extraction API - Interactive Interface</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        .success {
+            background: #2ecc71;
+        }
+        .success:hover {
+            background: #27ae60;
+        }
+        .warning {
+            background: #f39c12;
+        }
+        .warning:hover {
+            background: #e67e22;
+        }
+        .results {
+            background: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .stream-output {
+            background: #2c3e50;
+            color: #ecf0f1;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 12px;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #d5f4e6;
+            color: #27ae60;
+            border: 1px solid #27ae60;
+        }
+        .status.error {
+            background: #fadbd8;
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+        .status.info {
+            background: #d6eaf8;
+            color: #3498db;
+            border: 1px solid #3498db;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .endpoint-test {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .endpoint-test h4 {
+            margin: 0 0 10px 0;
+            color: #495057;
+        }
+        .json-input {
+            height: 120px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Persona Extraction API - Interactive Interface</h1>
+        <div class="status info">
+            <strong>Server Status:</strong> <span id="serverStatus">Checking...</span>
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- Left Column: Quick Tests -->
+        <div class="container">
+            <h2>🔍 Quick API Tests</h2>
+            
+            <div class="endpoint-test">
+                <h4>Health Check</h4>
+                <button onclick="testHealth()">Test Health Endpoint</button>
+                <div id="healthResult" class="results" style="display:none;"></div>
+            </div>
+
+            <div class="endpoint-test">
+                <h4>Data Info</h4>
+                <input type="text" id="userIdInput" placeholder="User ID (optional, e.g., user_12345)">
+                <button onclick="testDataInfo()">Check Available Data</button>
+                <div id="dataInfoResult" class="results" style="display:none;"></div>
+            </div>
+
+            <div class="endpoint-test">
+                <h4>Quick Persona Extract</h4>
+                <input type="text" id="quickUserId" placeholder="User ID (e.g., user_12345)" value="user_12345">
+                <select id="quickSector">
+                    <option value="banking">Banking</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="general">General</option>
+                </select>
+                <button onclick="quickPersonaExtract()" class="success">Quick Extract</button>
+                <div id="quickExtractResult" class="results" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- Right Column: Custom Request -->
+        <div class="container">
+            <h2>🎯 Custom Persona Extraction</h2>
+            
+            <div class="form-group">
+                <label for="customUserId">User ID (optional):</label>
+                <input type="text" id="customUserId" placeholder="e.g., user_12345">
+            </div>
+
+            <div class="form-group">
+                <label for="customSector">Sector:</label>
+                <select id="customSector">
+                    <option value="banking">Banking</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="finance">Finance</option>
+                    <option value="general">General</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="requiredFields">Required Fields (comma-separated):</label>
+                <input type="text" id="requiredFields" value="name,age,user_persona,user_context">
+            </div>
+
+            <div class="form-group">
+                <label for="optionalFields">Optional Fields (comma-separated):</label>
+                <input type="text" id="optionalFields" value="email,occupation,location,key_interests">
+            </div>
+
+            <button onclick="createCustomExtraction()" class="success">Create Custom Extraction</button>
+            <div id="customExtractionResult" class="results" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- Streaming Results -->
+    <div class="container">
+        <h2>📡 Real-Time Streaming Results</h2>
+        <div class="form-group">
+            <label for="streamRequestId">Request ID:</label>
+            <input type="text" id="streamRequestId" placeholder="Paste request ID from extraction above">
+            <button onclick="startStreaming()" class="warning">Start Streaming</button>
+            <button onclick="stopStreaming()" style="background: #e74c3c;">Stop Streaming</button>
+        </div>
+        <div id="streamStatus" class="status info" style="display:none;">
+            Streaming Status: <span id="streamStatusText">Ready</span>
+        </div>
+        <div id="streamOutput" class="stream-output" style="display:none;"></div>
+    </div>
+
+    <!-- Raw JSON Request -->
+    <div class="container">
+        <h2>🔧 Advanced: Raw JSON Request</h2>
+        <div class="form-group">
+            <label for="rawJsonRequest">Custom JSON Request:</label>
+            <textarea id="rawJsonRequest" class="json-input" placeholder='{"extraction_intent": "persona", "user_id": "user_12345", "sector": "banking"}'>{
+  "extraction_intent": "persona",
+  "user_id": "user_12345",
+  "sector": "banking",
+  "required_fields": ["name", "age", "user_persona", "user_context"],
+  "optional_fields": ["email", "occupation", "location"],
+  "custom_required_fields": null,
+  "custom_optional_fields": null
+}</textarea>
+        </div>
+        <button onclick="sendRawRequest()" class="warning">Send Raw Request</button>
+        <div id="rawRequestResult" class="results" style="display:none;"></div>
+    </div>
+
+    <script>
+        const BASE_URL = 'http://localhost:8000';
+        let eventSource = null;
+
+        // Check server status on load
+        window.onload = function() {
+            testHealth();
+        };
+
+        async function makeRequest(method, endpoint, data = null) {
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+                
+                if (data) {
+                    options.body = JSON.stringify(data);
+                }
+
+                const response = await fetch(BASE_URL + endpoint, options);
+                const result = await response.json();
+                
+                return {
+                    success: response.ok,
+                    status: response.status,
+                    data: result
+                };
+            } catch (error) {
+                return {
+                    success: false,
+                    error: error.message
+                };
+            }
+        }
+
+        async function testHealth() {
+            const result = await makeRequest('GET', '/api/v1/persona/health');
+            
+            const statusElement = document.getElementById('serverStatus');
+            const resultElement = document.getElementById('healthResult');
+            
+            if (result.success) {
+                statusElement.innerHTML = '<span style="color: #27ae60;">✅ Online</span>';
+                resultElement.innerHTML = JSON.stringify(result.data, null, 2);
+                resultElement.style.display = 'block';
+            } else {
+                statusElement.innerHTML = '<span style="color: #e74c3c;">❌ Offline</span>';
+                resultElement.innerHTML = 'Error: ' + (result.error || result.status);
+                resultElement.style.display = 'block';
+            }
+        }
+
+        async function testDataInfo() {
+            const userId = document.getElementById('userIdInput').value;
+            const endpoint = userId ? `/api/v1/persona/data/info?user_id=${userId}` : '/api/v1/persona/data/info';
+            
+            const result = await makeRequest('GET', endpoint);
+            const resultElement = document.getElementById('dataInfoResult');
+            
+            if (result.success) {
+                resultElement.innerHTML = JSON.stringify(result.data, null, 2);
+                resultElement.style.display = 'block';
+            } else {
+                resultElement.innerHTML = 'Error: ' + (result.error || result.status);
+                resultElement.style.display = 'block';
+            }
+        }
+
+        async function quickPersonaExtract() {
+            const userId = document.getElementById('quickUserId').value;
+            const sector = document.getElementById('quickSector').value;
+            
+            const requestData = {
+                extraction_intent: "persona",
+                user_id: userId || null,
+                sector: sector,
+                required_fields: ["name", "age", "user_persona", "user_context"],
+                optional_fields: ["email", "occupation", "location"]
+            };
+
+            const result = await makeRequest('POST', '/api/v1/persona/extract', requestData);
+            const resultElement = document.getElementById('quickExtractResult');
+            
+            if (result.success) {
+                resultElement.innerHTML = JSON.stringify(result.data, null, 2);
+                resultElement.style.display = 'block';
+                
+                // Auto-fill streaming request ID
+                if (result.data.request_id) {
+                    document.getElementById('streamRequestId').value = result.data.request_id;
+                }
+            } else {
+                resultElement.innerHTML = 'Error: ' + (result.error || result.status);
+                resultElement.style.display = 'block';
+            }
+        }
+
+        async function createCustomExtraction() {
+            const userId = document.getElementById('customUserId').value;
+            const sector = document.getElementById('customSector').value;
+            const requiredFields = document.getElementById('requiredFields').value.split(',').map(f => f.trim());
+            const optionalFields = document.getElementById('optionalFields').value.split(',').map(f => f.trim());
+            
+            const requestData = {
+                extraction_intent: "persona",
+                user_id: userId || null,
+                sector: sector,
+                required_fields: requiredFields,
+                optional_fields: optionalFields
+            };
+
+            const result = await makeRequest('POST', '/api/v1/persona/extract', requestData);
+            const resultElement = document.getElementById('customExtractionResult');
+            
+            if (result.success) {
+                resultElement.innerHTML = JSON.stringify(result.data, null, 2);
+                resultElement.style.display = 'block';
+                
+                // Auto-fill streaming request ID
+                if (result.data.request_id) {
+                    document.getElementById('streamRequestId').value = result.data.request_id;
+                }
+            } else {
+                resultElement.innerHTML = 'Error: ' + (result.error || result.status);
+                resultElement.style.display = 'block';
+            }
+        }
+
+        async function sendRawRequest() {
+            try {
+                const rawJson = document.getElementById('rawJsonRequest').value;
+                const requestData = JSON.parse(rawJson);
+
+                const result = await makeRequest('POST', '/api/v1/persona/extract', requestData);
+                const resultElement = document.getElementById('rawRequestResult');
+                
+                if (result.success) {
+                    resultElement.innerHTML = JSON.stringify(result.data, null, 2);
+                    resultElement.style.display = 'block';
+                    
+                    // Auto-fill streaming request ID
+                    if (result.data.request_id) {
+                        document.getElementById('streamRequestId').value = result.data.request_id;
+                    }
+                } else {
+                    resultElement.innerHTML = 'Error: ' + (result.error || result.status);
+                    resultElement.style.display = 'block';
+                }
+            } catch (error) {
+                const resultElement = document.getElementById('rawRequestResult');
+                resultElement.innerHTML = 'JSON Parse Error: ' + error.message;
+                resultElement.style.display = 'block';
+            }
+        }
+
+        function startStreaming() {
+            const requestId = document.getElementById('streamRequestId').value;
+            
+            if (!requestId) {
+                alert('Please enter a request ID');
+                return;
+            }
+
+            // Stop existing stream
+            stopStreaming();
+
+            const streamUrl = `${BASE_URL}/api/v1/persona/stream/${requestId}`;
+            const outputElement = document.getElementById('streamOutput');
+            const statusElement = document.getElementById('streamStatus');
+            const statusTextElement = document.getElementById('streamStatusText');
+            
+            outputElement.innerHTML = '';
+            outputElement.style.display = 'block';
+            statusElement.style.display = 'block';
+            statusTextElement.textContent = 'Connecting...';
+
+            eventSource = new EventSource(streamUrl);
+
+            eventSource.onopen = function(event) {
+                statusTextElement.textContent = 'Connected - Streaming...';
+                outputElement.innerHTML += '🔗 Connected to stream...\n\n';
+            };
+
+            eventSource.onmessage = function(event) {
+                try {
+                    const data = JSON.parse(event.data);
+                    const timestamp = new Date().toLocaleTimeString();
+                    
+                    outputElement.innerHTML += `[${timestamp}] DATA:\n`;
+                    outputElement.innerHTML += JSON.stringify(data, null, 2) + '\n\n';
+                    
+                    // Auto-scroll to bottom
+                    outputElement.scrollTop = outputElement.scrollHeight;
+                    
+                    // Update status based on data
+                    if (data.status) {
+                        statusTextElement.textContent = `Streaming - Status: ${data.status}`;
+                    }
+                } catch (error) {
+                    outputElement.innerHTML += `[${new Date().toLocaleTimeString()}] RAW: ${event.data}\n\n`;
+                    outputElement.scrollTop = outputElement.scrollHeight;
+                }
+            };
+
+            eventSource.addEventListener('complete', function(event) {
+                statusTextElement.textContent = 'Completed';
+                outputElement.innerHTML += `[${new Date().toLocaleTimeString()}] 🎉 STREAM COMPLETED\n\n`;
+                outputElement.scrollTop = outputElement.scrollHeight;
+                stopStreaming();
+            });
+
+            eventSource.addEventListener('error', function(event) {
+                statusTextElement.textContent = 'Error occurred';
+                outputElement.innerHTML += `[${new Date().toLocaleTimeString()}] ❌ ERROR EVENT\n\n`;
+                outputElement.scrollTop = outputElement.scrollHeight;
+            });
+
+            eventSource.onerror = function(event) {
+                statusTextElement.textContent = 'Connection error';
+                outputElement.innerHTML += `[${new Date().toLocaleTimeString()}] ❌ CONNECTION ERROR\n\n`;
+                outputElement.scrollTop = outputElement.scrollHeight;
+            };
+        }
+
+        function stopStreaming() {
+            if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+                
+                const statusTextElement = document.getElementById('streamStatusText');
+                statusTextElement.textContent = 'Stopped';
+                
+                const outputElement = document.getElementById('streamOutput');
+                outputElement.innerHTML += `[${new Date().toLocaleTimeString()}] 🛑 Stream stopped by user\n\n`;
+                outputElement.scrollTop = outputElement.scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>

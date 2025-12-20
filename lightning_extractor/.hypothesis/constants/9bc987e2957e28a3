@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/core/resilience.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.01, 0.05, 0.15, 0.3, 0.9, 0.95, 1.0, 2.0, 5.0, 10.0, 100, 300, 400, 401, 403, 404, 429, 502, 503, 504, 1000, '400', '401', '403', '404', '502', '503', '504', 'access denied', 'auth', 'authentication', 'bad gateway', 'bad request', 'busy', 'connection', 'critical', 'degraded', 'dns', 'does not exist', 'failing', 'forbidden', 'format', 'gateway timeout', 'healthy', 'http_permanent', 'http_transient', 'invalid', 'invalid key', 'invalid token', 'malformed', 'missing', 'network', 'not found', 'not_found', 'overloaded', 'parse error', 'permanent', 'permission', 'quota', 'rate limit', 'rate_limit', 'schema', 'service', 'service unavailable', 'socket', 'status_code', 'temporary', 'throttle', 'timeout', 'too many requests', 'transient', 'unauthorized', 'unavailable', 'unknown', 'validation']

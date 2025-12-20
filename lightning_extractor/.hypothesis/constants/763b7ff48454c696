@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/orchestrator/synthesis_engine.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.7, 0.8, 1.0, 30.0, 100, 'Confidence threshold', 'Progress percentage', 'StreamManager', 'error', 'fields_processed', 'highest_confidence', 'merge_lists', 'most_recent', 'prefer_structured', 'progress_percentage', 'structured', 'synthesis_merge', 'synthesis_time', 'total_synthesis_time']

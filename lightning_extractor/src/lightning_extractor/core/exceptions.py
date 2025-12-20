@@ -91,3 +91,38 @@ class ConnectionError(TransientError):
 class AuthenticationError(PermanentError):
     """Error in authentication or authorization."""
     pass
+
+
+class UserDataNotFoundError(PermanentError):
+    """Error when user-specific data is not found."""
+    
+    def __init__(self, user_id: str, message: Optional[str] = None):
+        self.user_id = user_id
+        default_message = f"User data not found for user_id: {user_id}"
+        super().__init__(message or default_message, "USER_DATA_NOT_FOUND")
+
+
+class ProcessingModeError(PermanentError):
+    """Error in processing mode selection or validation."""
+    
+    def __init__(self, message: str, mode: Optional[str] = None):
+        super().__init__(message, "PROCESSING_MODE_ERROR")
+        self.mode = mode
+
+
+class SectorMismatchError(PermanentError):
+    """Error when data doesn't match requested sector."""
+    
+    def __init__(self, message: str, requested_sector: Optional[str] = None, detected_sectors: Optional[list] = None):
+        super().__init__(message, "SECTOR_MISMATCH")
+        self.requested_sector = requested_sector
+        self.detected_sectors = detected_sectors or []
+
+
+class ProcessingError(LightningExtractorError):
+    """Error during request processing."""
+    
+    def __init__(self, message: str, request_id: Optional[str] = None, stage: Optional[str] = None):
+        super().__init__(message, "PROCESSING_ERROR")
+        self.request_id = request_id
+        self.stage = stage

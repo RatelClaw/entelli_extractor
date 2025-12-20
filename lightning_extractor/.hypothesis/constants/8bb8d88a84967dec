@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/core/processing_mode_selector.py
+# hypothesis_version: 6.141.1
+
+[0.8, '.csv', '.docx', '.json', '.md', '.pdf', '.txt', 'cache_key_prefix', 'data_path', 'default', 'description', 'general', 'hybrid_general', 'isolation_enabled', 'knowledge_graph', 'raw_input', 'user_data_path', 'user_filtering', 'warning']

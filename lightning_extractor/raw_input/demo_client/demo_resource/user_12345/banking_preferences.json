@@ -1,0 +1,12 @@
+{
+  "user_id": "user_12345",
+  "preferences": {
+    "communication_channel": "email",
+    "investment_risk_tolerance": "moderate",
+    "preferred_banking_hours": "9am-5pm",
+    "mobile_banking": true,
+    "paperless_statements": true
+  },
+  "interests": ["technology", "investing", "travel"],
+  "financial_goals": ["retirement_planning", "home_purchase", "emergency_fund"]
+}

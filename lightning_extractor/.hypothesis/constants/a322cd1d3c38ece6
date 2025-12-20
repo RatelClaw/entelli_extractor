@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/schema/models.py
+# hypothesis_version: 6.141.1
+
+[0.0, 1.0, 'Additional metadata', 'Analysis metadata', 'Column information', 'Column name', 'Detected data type', 'Quality metrics', 'Request identifier', 'Source identifier', 'Source table name', 'Table name', 'Total number of rows', 'Type of conflict', 'array', 'boolean', 'data_type_mismatch', 'date', 'datetime', 'duplicate_column', 'float', 'integer', 'json', 'missing_column', 'naming_conflict', 'string', 'unknown', 'value_range_conflict']

@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/unstructured/models.py
+# hypothesis_version: 6.141.1
+
+[0.7, 200, 1000, 'Chunk metadata', 'Chunk text content', 'Document chunks', 'Document headers', 'Document metadata', 'Document name', 'Document sections', 'Document structure', 'Extracted tables', 'Image references', 'Parse timestamp', 'Type of chunk', 'Type of document', 'docx', 'footer', 'header', 'list', 'markdown', 'metadata', 'paragraph', 'pdf', 'section', 'table', 'txt']

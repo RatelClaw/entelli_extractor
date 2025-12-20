@@ -17,6 +17,14 @@ from .models import (
     ValidationResult,
     SynthesisResult,
     ExtractionResult,
+    ProcessingMode,
+    FieldSpec,
+    DerivedFieldSpec,
+    DesiredOutputSchema,
+    SimpleExtractionRequest,
+    QualityRequirements,
+    ProcessingContext,
+    ProcessingResult,
 )
 
 from .interfaces import (
@@ -38,6 +46,10 @@ from .exceptions import (
     TimeoutError,
     ConnectionError,
     AuthenticationError,
+    UserDataNotFoundError,
+    ProcessingModeError,
+    SectorMismatchError,
+    ProcessingError,
 )
 
 from .circuit_breaker import (
@@ -73,6 +85,22 @@ from .recovery_manager import (
     RecoveryManager,
 )
 
+from .processing_mode_selector import (
+    ProcessingModeSelector,
+)
+
+from .simple_request_handler import (
+    SimpleRequestHandler,
+)
+
+from .flexible_data_loader import (
+    FlexibleDataLoader,
+    FileOrganizer,
+    DataParser,
+    DataFile,
+    LoadedDataSources,
+)
+
 __all__ = [
     # Models
     "ExtractionIntent",
@@ -89,6 +117,14 @@ __all__ = [
     "ValidationResult",
     "SynthesisResult",
     "ExtractionResult",
+    "ProcessingMode",
+    "FieldSpec",
+    "DerivedFieldSpec",
+    "DesiredOutputSchema",
+    "SimpleExtractionRequest",
+    "QualityRequirements",
+    "ProcessingContext",
+    "ProcessingResult",
     
     # Interfaces
     "BaseExtractor",
@@ -108,6 +144,10 @@ __all__ = [
     "TimeoutError",
     "ConnectionError",
     "AuthenticationError",
+    "UserDataNotFoundError",
+    "ProcessingModeError",
+    "SectorMismatchError",
+    "ProcessingError",
     
     # Circuit Breaker
     "CircuitBreaker",
@@ -136,4 +176,17 @@ __all__ = [
     "RecoveryAction",
     "RecoveryPlan",
     "RecoveryManager",
+    
+    # Processing Mode Selector
+    "ProcessingModeSelector",
+    
+    # Simple Request Handler
+    "SimpleRequestHandler",
+    
+    # Flexible Data Loader
+    "FlexibleDataLoader",
+    "FileOrganizer",
+    "DataParser",
+    "DataFile",
+    "LoadedDataSources",
 ]

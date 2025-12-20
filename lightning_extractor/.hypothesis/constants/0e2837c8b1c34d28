@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/data/streamer.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.1, 1.0, 100, 300, 'Failed streams', 'Progress percentage', 'Stream buffer size', 'Stream identifier', 'Total bytes streamed', 'stream_error', 'task_error', 'timeout', 'timeout_error']

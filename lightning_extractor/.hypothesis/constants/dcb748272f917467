@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/unstructured/entity_extractor.py
+# hypothesis_version: 6.141.1
+
+[0.7, 0.8, 0.9, 1.0, ', ', 'CUSTOM', 'DATE', 'EMAIL', 'GPE', 'LOCATION', 'MONEY', 'ORG', 'ORGANIZATION', 'PERCENT', 'PERSON', 'PHONE', 'TIME', 'UNKNOWN', 'URL', '[', ']', 'author', 'body', 'confidence', 'content', 'en_core_web_md', 'en_core_web_sm', 'end_pos', 'entities', 'entity_count', 'entity_types', 'extraction_method', 'index', 'llm', 'message', 'messages', 'metadata', 'msg', 'ner', 'original', 'regex', 'sender', 'sender_distribution', 'spacy', 'spacy_description', 'spacy_label', 'start_pos', 'statistics', 'text', 'text_content', 'text_length', 'timestamp', 'total_entities', 'total_messages', 'total_text_length', 'type', 'unique_senders', 'unknown', 'user']

@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/monitoring/tracing.py
+# hypothesis_version: 6.141.1
+
+[14268, '0.1.0', ':', 'development', 'function.module', 'function.name', 'service.name', 'service.version']

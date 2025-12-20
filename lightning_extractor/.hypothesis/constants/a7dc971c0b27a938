@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/core/flexible_data_loader.py
+# hypothesis_version: 6.141.1
+
+['.csv', '.docx', '.json', '.md', '.pdf', '.txt', 'No data files found', 'ParsedData', '[^\\w\\-_.]', '_', 'account', 'asset', 'bank', 'banking', 'content', 'credit', 'csv', 'customer', 'data_available', 'data_path', 'debit', 'default', 'diagnosis', 'docx', 'exists', 'file_count', 'finance', 'financial', 'general', 'health', 'healthcare', 'investment', 'issues', 'json', 'markdown', 'medical', 'mode', 'path', 'patient', 'pdf', 'portfolio', 'r', 'raw_input', 'records', 'return', 'source', 'transaction', 'treatment', 'txt', 'unknown', 'user_id', 'user_isolated', 'utf-8']

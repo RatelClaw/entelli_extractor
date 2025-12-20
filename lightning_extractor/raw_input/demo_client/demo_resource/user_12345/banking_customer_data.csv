@@ -1,0 +1,2 @@
+user_id,name,age,email,occupation,location,account_balance,account_type,credit_score,annual_income
+user_12345,John Smith,34,john.smith@email.com,Software Engineer,San Francisco,25000,Checking,750,95000

@@ -31,6 +31,7 @@ from .models import (
 from .auth import verify_api_key
 from .middleware import setup_middleware
 from .streaming import get_streaming_coordinator
+from .persona_endpoints import router as persona_router, initialize_persona_handlers
 
 
 # Global container instance
@@ -50,6 +51,13 @@ async def lifespan(app: FastAPI):
     
     container = Container()
     configure_container(settings.model_dump())
+    
+    # Initialize persona extraction handlers
+    initialize_persona_handlers(
+        base_data_path="raw_input",
+        client_id="api_client", 
+        resource_id="persona_extraction"
+    )
     
     print(f"🚀 {settings.app_name} started successfully")
     print(f"📡 API available at http://{settings.api_host}:{settings.api_port}")
@@ -81,6 +89,9 @@ def create_app() -> FastAPI:
     
     # Setup middleware
     setup_middleware(app)
+    
+    # Include persona extraction router
+    app.include_router(persona_router)
     
     # Add CORS middleware
     app.add_middleware(

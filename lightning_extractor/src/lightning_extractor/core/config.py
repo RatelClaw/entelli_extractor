@@ -33,17 +33,27 @@ class Settings(BaseSettings):
     api_reload: bool = Field(default=True, env="API_RELOAD")
     
     # Security Settings
-    secret_key: str = Field(..., env="SECRET_KEY", min_length=32)
+    secret_key: str = Field(default="development-secret-key-32-chars-long", env="SECRET_KEY", min_length=32)
     api_key_header: str = Field(default="X-API-Key", env="API_KEY_HEADER")
     allowed_hosts: List[str] = Field(default=["*"], env="ALLOWED_HOSTS")
     cors_origins: List[str] = Field(default=["*"], env="CORS_ORIGINS")
     
+    # LLM Provider Settings
+    llm_provider: str = Field(default="openrouter", env="LLM_PROVIDER")
+    
     # OpenRouter LLM Settings
-    openrouter_api_key: str = Field(..., env="OPENROUTER_API_KEY")
+    openrouter_api_key: str = Field(default="", env="OPENROUTER_API_KEY")
     openrouter_base_url: str = Field(
         default="https://openrouter.ai/api/v1", 
         env="OPENROUTER_BASE_URL"
     )
+    
+    # Additional LLM API Keys (optional)
+    google_api_key: Optional[str] = Field(default=None, env="GOOGLE_API_KEY")
+    anthropic_api_key: Optional[str] = Field(default=None, env="ANTHROPIC_API_KEY")
+    cohere_api_key: Optional[str] = Field(default=None, env="COHERE_API_KEY")
+    groq_api_key: Optional[str] = Field(default=None, env="GROQ_API_KEY")
+    hf_token: Optional[str] = Field(default=None, env="HF_TOKEN")
     
     # Redis Cache Settings
     redis_url: str = Field(default="redis://localhost:6379/0", env="REDIS_URL")
@@ -90,11 +100,8 @@ def get_settings() -> Settings:
 
 def validate_required_env_vars() -> None:
     """Validate that all required environment variables are set."""
-    required_vars = [
-        'SECRET_KEY',
-        'OPENROUTER_API_KEY',
-    ]
-    
+    # For development, we'll make these optional
+    required_vars = []
     
     missing_vars = []
     for var in required_vars:

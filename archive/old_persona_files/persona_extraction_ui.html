@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persona Extraction Service - Testing Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .input-section, .results-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #4facfe;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .file-upload {
+            border: 2px dashed #4facfe;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            background: rgba(79, 172, 254, 0.05);
+        }
+
+        .file-upload.dragover {
+            background: rgba(79, 172, 254, 0.1);
+            border-color: #00f2fe;
+        }
+
+        .parameters-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid #e1e5e9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #f0f8ff;
+            border-color: #4facfe;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 8px;
+            width: auto;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-healthy { background: #28a745; }
+        .status-error { background: #dc3545; }
+        .status-loading { background: #ffc107; animation: pulse 1s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .results-container {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .result-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #4facfe;
+        }
+
+        .result-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .result-content {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4facfe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            margin-top: 15px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            margin-top: 15px;
+        }
+
+        .metadata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .metadata-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e1e5e9;
+        }
+
+        .metadata-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .metadata-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .parameters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Persona Extraction Service</h1>
+            <p>Advanced AI-powered persona and context extraction from your data</p>
+            <div style="margin-top: 15px;">
+                <span id="healthStatus">
+                    <span class="status-indicator status-loading"></span>
+                    Checking service health...
+                </span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <h2 class="section-title">📤 Data Input & Configuration</h2>
+                
+                <form id="extractionForm">
+                    <!-- User Information -->
+                    <div class="form-group">
+                        <label for="userId">User ID</label>
+                        <input type="text" id="userId" name="userId" placeholder="e.g., user_12345" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventId">Event ID</label>
+                        <input type="text" id="eventId" name="eventId" placeholder="e.g., event_abc123" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="clientId">Client ID</label>
+                            <input type="text" id="clientId" name="clientId" value="demo_client">
+                        </div>
+                        <div class="form-group">
+                            <label for="resourceId">Resource ID</label>
+                            <input type="text" id="resourceId" name="resourceId" value="persona_extraction">
+                        </div>
+                    </div>
+
+                    <!-- Data Input Methods -->
+                    <div class="form-group">
+                        <label>Data Input Method</label>
+                        <select id="inputMethod" onchange="toggleInputMethod()">
+                            <option value="json">JSON Data</option>
+                            <option value="file">File Upload</option>
+                        </select>
+                    </div>
+
+                    <!-- JSON Input -->
+                    <div class="form-group" id="jsonInput">
+                        <label for="rawData">JSON Data</label>
+                        <textarea id="rawData" name="rawData" rows="4" placeholder='{"name": "John Doe", "age": 35, "income": 75000, "occupation": "Software Engineer"}'></textarea>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="form-group" id="fileInput" style="display: none;">
+                        <label>Upload File (CSV, JSON, PDF)</label>
+                        <div class="file-upload" onclick="document.getElementById('fileUpload').click()">
+                            <input type="file" id="fileUpload" name="file" accept=".csv,.json,.pdf" style="display: none;" onchange="handleFileSelect(this)">
+                            <div id="fileUploadText">
+                                📁 Click to select file or drag & drop<br>
+                                <small>Supports CSV, JSON, PDF files</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extraction Parameters -->
+                    <div class="form-group">
+                        <label>Extraction Parameters</label>
+                        <div class="parameters-grid">
+                            <div>
+                                <label style="font-size: 14px; margin-bottom: 10px;">Persona Fields</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="demographics" name="persona" value="demographics" checked>
+                                        <label for="demographics">Demographics</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="preferences" name="persona" value="preferences" checked>
+                                        <label for="preferences">Preferences</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="behaviors" name="persona" value="behaviors">
+                                        <label for="behaviors">Behaviors</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <label style="font-size: 14px; margin-bottom: 10px;">Context Fields</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="goals" name="context" value="goals" checked>
+                                        <label for="goals">Goals</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="painPoints" name="context" value="pain_points">
+                                        <label for="painPoints">Pain Points</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="motivations" name="context" value="motivations" checked>
+                                        <label for="motivations">Motivations</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="detailLevel">Detail Level</label>
+                        <select id="detailLevel" name="detailLevel">
+                            <option value="basic">Basic</option>
+                            <option value="detailed">Detailed</option>
+                            <option value="comprehensive" selected>Comprehensive</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn" id="extractBtn">
+                        🚀 Extract Persona & Context
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <h2 class="section-title">📊 Extraction Results</h2>
+                
+                <div id="resultsContainer" class="results-container">
+                    <div style="text-align: center; color: #666; padding: 40px;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">🎯</div>
+                        <p>Submit an extraction request to see results here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8001';
+        
+        // Check service health on load
+        window.addEventListener('load', checkHealth);
+        
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/health`);
+                const data = await response.json();
+                
+                if (data.status === 'healthy') {
+                    document.getElementById('healthStatus').innerHTML = `
+                        <span class="status-indicator status-healthy"></span>
+                        Service healthy (v${data.version}) - Uptime: ${Math.round(data.uptime)}s
+                    `;
+                } else {
+                    throw new Error('Service not healthy');
+                }
+            } catch (error) {
+                document.getElementById('healthStatus').innerHTML = `
+                    <span class="status-indicator status-error"></span>
+                    Service unavailable - Please start the API server
+                `;
+            }
+        }
+
+        function toggleInputMethod() {
+            const method = document.getElementById('inputMethod').value;
+            const jsonInput = document.getElementById('jsonInput');
+            const fileInput = document.getElementById('fileInput');
+            
+            if (method === 'json') {
+                jsonInput.style.display = 'block';
+                fileInput.style.display = 'none';
+            } else {
+                jsonInput.style.display = 'none';
+                fileInput.style.display = 'block';
+            }
+        }
+
+        function handleFileSelect(input) {
+            const file = input.files[0];
+            if (file) {
+                document.getElementById('fileUploadText').innerHTML = `
+                    ✅ ${file.name}<br>
+                    <small>Size: ${(file.size / 1024).toFixed(1)} KB</small>
+                `;
+            }
+        }
+
+        // Drag and drop functionality
+        const fileUpload = document.querySelector('.file-upload');
+        
+        fileUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUpload.classList.add('dragover');
+        });
+        
+        fileUpload.addEventListener('dragleave', () => {
+            fileUpload.classList.remove('dragover');
+        });
+        
+        fileUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUpload.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                document.getElementById('fileUpload').files = files;
+                handleFileSelect(document.getElementById('fileUpload'));
+            }
+        });
+
+        // Form submission
+        document.getElementById('extractionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = document.getElementById('extractBtn');
+            const originalText = btn.innerHTML;
+            
+            // Show loading state
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span>Processing...';
+            
+            try {
+                const formData = new FormData();
+                
+                // Add basic fields
+                formData.append('user_id', document.getElementById('userId').value);
+                formData.append('event_id', document.getElementById('eventId').value);
+                formData.append('client_id', document.getElementById('clientId').value);
+                formData.append('resource_id', document.getElementById('resourceId').value);
+                
+                // Add data based on input method
+                const inputMethod = document.getElementById('inputMethod').value;
+                if (inputMethod === 'json') {
+                    const rawData = document.getElementById('rawData').value;
+                    if (rawData.trim()) {
+                        formData.append('raw_data', rawData);
+                    }
+                } else {
+                    const fileInput = document.getElementById('fileUpload');
+                    if (fileInput.files[0]) {
+                        formData.append('file', fileInput.files[0]);
+                    }
+                }
+                
+                // Build parameters
+                const parameters = {
+                    persona: Array.from(document.querySelectorAll('input[name="persona"]:checked')).map(cb => cb.value),
+                    context: Array.from(document.querySelectorAll('input[name="context"]:checked')).map(cb => cb.value),
+                    detail_level: document.getElementById('detailLevel').value,
+                    include_metadata: true
+                };
+                
+                formData.append('parameters', JSON.stringify(parameters));
+                
+                // Make API request
+                const response = await fetch(`${API_BASE_URL}/api/extract`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayResults(result);
+                } else {
+                    displayError(result.error || 'Extraction failed');
+                }
+                
+            } catch (error) {
+                displayError(`Network error: ${error.message}`);
+            } finally {
+                // Reset button
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        });
+
+        function displayResults(result) {
+            const container = document.getElementById('resultsContainer');
+            
+            container.innerHTML = `
+                <div class="success-message">
+                    ✅ Extraction completed successfully!
+                </div>
+                
+                <div class="metadata-grid">
+                    <div class="metadata-item">
+                        <div class="metadata-label">Processing Time</div>
+                        <div class="metadata-value">${result.metadata?.processing_time || 0}s</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">Data Type</div>
+                        <div class="metadata-value">${result.metadata?.data_type || 'Unknown'}</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">User Directory</div>
+                        <div class="metadata-value">${result.metadata?.user_directory || 'N/A'}</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">Records Processed</div>
+                        <div class="metadata-value">${result.metadata?.records_processed || 0}</div>
+                    </div>
+                </div>
+                
+                ${result.persona ? `
+                <div class="result-item">
+                    <div class="result-title">👤 Extracted Persona</div>
+                    <div class="result-content">${JSON.stringify(result.persona, null, 2)}</div>
+                </div>
+                ` : ''}
+                
+                ${result.context ? `
+                <div class="result-item">
+                    <div class="result-title">🎯 Extracted Context</div>
+                    <div class="result-content">${JSON.stringify(result.context, null, 2)}</div>
+                </div>
+                ` : ''}
+                
+                <div class="result-item">
+                    <div class="result-title">📋 Full Response</div>
+                    <div class="result-content">${JSON.stringify(result, null, 2)}</div>
+                </div>
+            `;
+        }
+
+        function displayError(error) {
+            const container = document.getElementById('resultsContainer');
+            
+            container.innerHTML = `
+                <div class="error-message">
+                    ❌ <strong>Extraction Failed:</strong> ${error}
+                </div>
+                <div style="text-align: center; color: #666; padding: 20px;">
+                    <p>Please check your input data and try again</p>
+                </div>
+            `;
+        }
+
+        // Auto-generate IDs for convenience
+        function generateIds() {
+            const timestamp = Date.now();
+            document.getElementById('userId').value = `user_${timestamp}`;
+            document.getElementById('eventId').value = `event_${timestamp}`;
+        }
+
+        // Add sample data button
+        function loadSampleData() {
+            document.getElementById('inputMethod').value = 'json';
+            toggleInputMethod();
+            
+            document.getElementById('rawData').value = JSON.stringify({
+                name: "Sarah Johnson",
+                age: 32,
+                income: 85000,
+                occupation: "Product Manager",
+                location: "San Francisco",
+                education: "MBA",
+                interests: ["technology", "fitness", "travel"],
+                spending_habits: "tech-savvy spender",
+                communication_preference: "email"
+            }, null, 2);
+            
+            generateIds();
+        }
+
+        // Add sample data button to the form
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('extractionForm');
+            const sampleBtn = document.createElement('button');
+            sampleBtn.type = 'button';
+            sampleBtn.className = 'btn';
+            sampleBtn.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
+            sampleBtn.style.marginTop = '10px';
+            sampleBtn.innerHTML = '📝 Load Sample Data';
+            sampleBtn.onclick = loadSampleData;
+            
+            form.appendChild(sampleBtn);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/schema/resolver.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.1, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0, '_', 'avg_confidence', 'avg_relevance_score', 'concatenate_names', 'convert_to_string', 'keep_separate_fields', 'normalize_ranges', 'normalized_value', 'resolved_field', 'use_first_name', 'use_json_format']

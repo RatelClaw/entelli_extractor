@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/unstructured/rag_engine.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.5, 0.7, 0.8, 0.9, 1.0, 1.1, 100, 8000, ',', '... [truncated]', './chroma_db', '1', 'NOT_FOUND', '[', ']', 'array', 'avg_similarity', 'boolean', 'chunk_type', 'chunks_used', 'content_length', 'description', 'direct', 'distances', 'document_id', 'documents', 'duckdb+parquet', 'end_position', 'extraction_method', 'ids', 'lightning_extractor', 'metadatas', 'number', 'on', 'paragraph', 'rag', 'start_position', 'string', 'true', 'type', 'yes']

@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/core/config.py
+# hypothesis_version: 6.141.1
+
+[100, 300, 1024, 3600, 8000, 8001, 65535, 86400, '*', '.env', '0.0.0.0', '0.1.0', 'ALERT_WEBHOOK_URL', 'ALLOWED_HOSTS', 'ANTHROPIC_API_KEY', 'API_HOST', 'API_KEY_HEADER', 'API_PORT', 'API_RELOAD', 'API_WORKERS', 'APP_NAME', 'APP_VERSION', 'CACHE_TTL', 'COHERE_API_KEY', 'CORS_ORIGINS', 'DEBUG', 'ENABLE_METRICS', 'ENABLE_TRACING', 'ENVIRONMENT', 'GOOGLE_API_KEY', 'GROQ_API_KEY', 'HF_TOKEN', 'JAEGER_ENDPOINT', 'LLM_PROVIDER', 'MAX_PROCESSING_TIME', 'METRICS_PORT', 'OPENROUTER_API_KEY', 'OPENROUTER_BASE_URL', 'OTLP_ENDPOINT', 'REDIS_URL', 'SECRET_KEY', 'X-API-Key', 'development', 'openrouter', 'production', 'utf-8']

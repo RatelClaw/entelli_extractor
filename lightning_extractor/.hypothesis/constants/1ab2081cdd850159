@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/query/generator.py
+# hypothesis_version: 6.141.1
+
+[0.02, 0.05, 0.1, 0.2, 0.3, 0.6, 0.7, 0.8, 1000, 10000, '!=', '$', '-', '.', 'DATE({column})', 'DATETIME({column})', '_', 'aggregation', 'date', 'datetime', 'deleted', 'depends_on', 'filters', 'finance', 'float', 'id', 'integer', 'name', 'operator', 'required', 'transformation', 'value']

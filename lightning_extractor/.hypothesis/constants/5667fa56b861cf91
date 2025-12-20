@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/monitoring/middleware.py
+# hypothesis_version: 6.141.1
+
+[10.0, 500, ',', 'Content-Length', 'Request completed', 'Request failed', 'Request started', 'User-Agent', 'X-Forwarded-For', 'X-Real-IP', 'X-Request-ID', 'X-Session-ID', 'X-User-ID', 'api', 'api.performance', 'api.requests', 'error', 'latency', 'request_latency', 'response', 'server_error']

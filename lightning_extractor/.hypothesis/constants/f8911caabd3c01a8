@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/data/pool.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.1, 0.5, 1.0, 1.1, 2.0, 5.0, 30.0, 60.0, 100, 300, 3600, ':memory:', 'Last error message', 'Maximum pool size', 'Retry configuration', 'SELECT', 'SELECT 1', 'avg_query_time', 'connection_stats', 'connection_type', 'duckdb', 'duckdb://', 'error_rate', 'health_summary', 'healthy_connections', 'healthy_percentage', 'in_use_connections', 'last_health_check', 'lifecycle_stats', 'min_connections', 'performance_stats', 'pool_size_limit', 'postgres', 'postgresql', 'sqlite', 'sqlite://', 'total_connections', 'total_query_errors', 'total_retries']

@@ -1,0 +1,4 @@
+# file: /Users/shashwatroy/Desktop/ns/New-CB/entelli_extractor/lightning_extractor/src/lightning_extractor/schema/analyzer.py
+# hypothesis_version: 6.141.1
+
+[0.0, 0.1, 0.5, 0.7, 0.8, 1.0, 2.0, 3.0, 5.0, 1000, 10000, '.', 'amounts', 'collect_all', 'convert_to_decimal', 'count', 'dates', 'demographics', 'exclude_pii', 'exclude_test_data', 'finance', 'financial_analysis', 'first_non_null', 'healthcare', 'intent', 'names', 'normalize_case', 'persona', 'preferences', 'require_valid_dates', 'sector', 'standardize_format', 'sum', 'total_columns', 'total_tables', 'transactions']
