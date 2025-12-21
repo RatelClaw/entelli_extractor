@@ -1,0 +1,34 @@
+{
+  "desired_fields": {
+    "patient_id": "string",
+    "age": "integer",
+    "medical_conditions": "array",
+    "medications": "array",
+    "lifestyle_factors": "object",
+    "treatment_history": "array"
+  },
+  "optional_fields": {
+    "insurance_provider": "string",
+    "emergency_contact": "string",
+    "preferred_language": "string",
+    "allergies": "array",
+    "family_history": "array"
+  },
+  "derived_fields": {
+    "risk_level": {
+      "description": "Health risk assessment based on conditions and age",
+      "calculation": "high if len(medical_conditions) > 3 or age > 65 else moderate if len(medical_conditions) > 1 else low",
+      "source_fields": ["medical_conditions", "age"]
+    },
+    "age_group": {
+      "description": "Patient age category for treatment protocols",
+      "calculation": "pediatric if age < 18 else adult if age < 65 else senior",
+      "source_fields": ["age"]
+    },
+    "care_complexity": {
+      "description": "Care complexity based on medications and conditions",
+      "calculation": "complex if len(medications) > 5 and len(medical_conditions) > 2 else standard",
+      "source_fields": ["medications", "medical_conditions"]
+    }
+  }
+}

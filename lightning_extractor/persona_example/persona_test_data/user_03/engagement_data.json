@@ -1,0 +1,50 @@
+{
+  "website_behavior": {
+    "monthly_visits": 12,
+    "average_session_duration": "8_minutes",
+    "pages_per_session": 5.2,
+    "bounce_rate": 0.25,
+    "conversion_rate": 0.18,
+    "most_viewed_categories": [
+      "electronics",
+      "fitness",
+      "home_decor"
+    ]
+  },
+  "search_behavior": {
+    "frequent_searches": [
+      "sustainable products",
+      "tech accessories",
+      "home office setup",
+      "fitness gear"
+    ],
+    "filter_preferences": [
+      "price_low_to_high",
+      "customer_ratings",
+      "eco_friendly"
+    ]
+  },
+  "social_engagement": {
+    "follows_brand": true,
+    "shares_products": "occasionally",
+    "reviews_written": 15,
+    "average_rating_given": 4.3,
+    "social_platforms": ["instagram", "twitter", "pinterest"]
+  },
+  "mobile_app_usage": {
+    "app_installed": true,
+    "push_notifications_enabled": true,
+    "mobile_purchases": 0.65,
+    "favorite_features": [
+      "wishlist",
+      "price_alerts",
+      "quick_reorder"
+    ]
+  },
+  "customer_service": {
+    "support_tickets": 2,
+    "satisfaction_rating": 4.5,
+    "preferred_contact": "chat",
+    "response_time_expectation": "within_2_hours"
+  }
+}

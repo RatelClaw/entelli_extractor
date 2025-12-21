@@ -1,0 +1,5 @@
+date,visit_type,diagnosis,treatment,notes,provider
+2024-01-10,routine_checkup,hypertension_monitoring,medication_adjustment,BP slightly elevated - increased Lisinopril,Dr. Smith
+2024-02-15,mental_health,anxiety_management,therapy_referral,Stress from work - referred to counselor,Dr. Johnson
+2024-03-20,follow_up,hypertension_stable,continue_medication,BP well controlled on current dose,Dr. Smith
+2024-04-05,preventive,annual_physical,lab_work_ordered,Overall health good - routine labs,Dr. Smith

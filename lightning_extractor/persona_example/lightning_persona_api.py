@@ -155,18 +155,48 @@ async def health_check():
 async def extract_lightning_persona(
     files: List[UploadFile] = File(...),
     user_id: str = Form("lightning_user"),
-    extraction_type: str = Form("comprehensive")
+    extraction_type: str = Form("comprehensive"),
+    desired_fields: Optional[str] = Form(None),
+    optional_fields: Optional[str] = Form(None),
+    derived_fields: Optional[str] = Form(None)
 ):
     """
-    Advanced persona extraction using lightning extractor for complex scenarios.
+    Advanced persona extraction using lightning extractor with customizable schema.
     
     Args:
         files: Multiple uploaded files (CSV, JSON, PDF, etc.)
         user_id: User identifier for data organization
         extraction_type: Extraction complexity (basic, detailed, comprehensive)
+        desired_fields: JSON string of required output fields (optional)
+        optional_fields: JSON string of optional output fields (optional)
+        derived_fields: JSON string of derived field calculations (optional)
     
     Returns:
-        Advanced persona analysis with derived insights
+        Advanced persona analysis with customizable output schema
+        
+    Example desired_fields:
+    {
+        "name": "string",
+        "age": "integer", 
+        "income_bracket": "string",
+        "personality_type": "string"
+    }
+    
+    Example optional_fields:
+    {
+        "email": "string",
+        "phone": "string",
+        "social_media": "array"
+    }
+    
+    Example derived_fields:
+    {
+        "age_category": {
+            "description": "Age category classification",
+            "calculation": "'young' if age < 30 else 'adult' if age < 50 else 'senior'",
+            "source_fields": ["age"]
+        }
+    }
     """
     if not LIGHTNING_AVAILABLE:
         raise HTTPException(
@@ -195,6 +225,18 @@ async def extract_lightning_persona(
         print(f"   👤 User: {user_id}")
         print(f"   🎯 Type: {extraction_type}")
         
+        # Parse custom schema if provided
+        custom_schema = None
+        if desired_fields or optional_fields or derived_fields:
+            custom_schema = {
+                "desired_fields": json.loads(desired_fields) if desired_fields else None,
+                "optional_fields": json.loads(optional_fields) if optional_fields else None,
+                "derived_fields": json.loads(derived_fields) if derived_fields else None
+            }
+            print(f"   📋 Custom Schema: {len(custom_schema.get('desired_fields', {}))} required, "
+                  f"{len(custom_schema.get('optional_fields', {}))} optional, "
+                  f"{len(custom_schema.get('derived_fields', {}))} derived")
+        
         # Save uploaded files temporarily
         file_paths = []
         for file in files:
@@ -214,11 +256,12 @@ async def extract_lightning_persona(
                 temp_files.append(tmp_file.name)
                 file_paths.append(tmp_file.name)
         
-        # Execute lightning extraction
+        # Execute lightning extraction with custom schema
         result = await extractor.extract_complex_persona(
             files=file_paths,
             user_id=user_id,
-            extraction_type=extraction_type
+            extraction_type=extraction_type,
+            custom_schema=custom_schema
         )
         
         # Add API metadata
@@ -226,6 +269,7 @@ async def extract_lightning_persona(
         result["metadata"]["api_processing_time"] = api_processing_time
         result["metadata"]["api_version"] = "2.0.0"
         result["metadata"]["files_uploaded"] = [f.filename for f in files]
+        result["metadata"]["custom_schema_used"] = custom_schema is not None
         
         print(f"   ✅ Lightning extraction completed in {api_processing_time:.2f}s")
         
@@ -233,6 +277,11 @@ async def extract_lightning_persona(
         
     except HTTPException:
         raise
+    except json.JSONDecodeError as e:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid JSON in schema fields: {str(e)}"
+        )
     except Exception as e:
         print(f"   ❌ Lightning extraction failed: {e}")
         raise HTTPException(
@@ -328,6 +377,114 @@ async def extract_batch_lightning(
     }
 
 
+@app.get("/schema-examples")
+async def get_schema_examples():
+    """Get examples of custom schema configurations."""
+    return {
+        "basic_example": {
+            "desired_fields": {
+                "name": "string",
+                "age": "integer",
+                "occupation": "string",
+                "location": "string"
+            },
+            "optional_fields": {
+                "email": "string",
+                "phone": "string"
+            }
+        },
+        "banking_example": {
+            "desired_fields": {
+                "customer_name": "string",
+                "age_bracket": "string",
+                "income_range": "string",
+                "risk_profile": "string",
+                "investment_goals": "array"
+            },
+            "optional_fields": {
+                "credit_score": "integer",
+                "existing_products": "array",
+                "preferred_contact": "string"
+            },
+            "derived_fields": {
+                "customer_segment": {
+                    "description": "Customer segment classification",
+                    "calculation": "'premium' if income_range == 'high' else 'standard'",
+                    "source_fields": ["income_range"]
+                },
+                "age_category": {
+                    "description": "Age category for marketing",
+                    "calculation": "'young' if age < 35 else 'mature'",
+                    "source_fields": ["age"]
+                }
+            }
+        },
+        "healthcare_example": {
+            "desired_fields": {
+                "patient_id": "string",
+                "age": "integer",
+                "medical_conditions": "array",
+                "medications": "array",
+                "lifestyle_factors": "object"
+            },
+            "optional_fields": {
+                "insurance_provider": "string",
+                "emergency_contact": "string",
+                "preferred_language": "string"
+            },
+            "derived_fields": {
+                "risk_level": {
+                    "description": "Health risk assessment",
+                    "calculation": "'high' if len(medical_conditions) > 3 else 'low'",
+                    "source_fields": ["medical_conditions"]
+                }
+            }
+        },
+        "ecommerce_example": {
+            "desired_fields": {
+                "customer_name": "string",
+                "purchase_history": "array",
+                "product_preferences": "array",
+                "spending_behavior": "object"
+            },
+            "optional_fields": {
+                "loyalty_status": "string",
+                "referral_source": "string",
+                "social_media": "array"
+            },
+            "derived_fields": {
+                "customer_value": {
+                    "description": "Customer lifetime value category",
+                    "calculation": "'high_value' if total_spent > 1000 else 'regular'",
+                    "source_fields": ["purchase_history"]
+                },
+                "engagement_level": {
+                    "description": "Customer engagement classification",
+                    "calculation": "'active' if recent_purchases > 0 else 'inactive'",
+                    "source_fields": ["purchase_history"]
+                }
+            }
+        },
+        "usage_instructions": {
+            "how_to_use": "Pass the desired_fields, optional_fields, and derived_fields as JSON strings in the API request",
+            "field_types": [
+                "string - Text data",
+                "integer - Numeric data", 
+                "array - List of items",
+                "object - Nested data structure",
+                "boolean - True/false values"
+            ],
+            "derived_field_format": {
+                "field_name": {
+                    "description": "Human readable description",
+                    "calculation": "Simple calculation logic",
+                    "source_fields": ["list", "of", "source", "fields"]
+                }
+            }
+        }
+    }
+
+
 @app.get("/compare-methods")
 async def compare_extraction_methods():
     """Compare simple vs lightning extraction capabilities."""
@@ -341,7 +498,8 @@ async def compare_extraction_methods():
             ],
             "best_for": "Quick, single-file persona extraction",
             "processing_time": "2-8 seconds",
-            "complexity": "Low"
+            "complexity": "Low",
+            "custom_schema": False
         },
         "lightning_extractor": {
             "features": [
@@ -352,12 +510,15 @@ async def compare_extraction_methods():
                 "Quality scoring",
                 "Behavioral predictions",
                 "Segment classification",
-                "Advanced data validation"
+                "Advanced data validation",
+                "Custom output schemas",
+                "Derived field calculations"
             ],
-            "best_for": "Complex multi-source persona analysis",
+            "best_for": "Complex multi-source persona analysis with custom requirements",
             "processing_time": "10-60 seconds",
             "complexity": "High",
-            "available": LIGHTNING_AVAILABLE
+            "available": LIGHTNING_AVAILABLE,
+            "custom_schema": True
         }
     }
 

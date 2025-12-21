@@ -1,0 +1,36 @@
+{
+  "patient_info": {
+    "patient_id": "PT_002_MH",
+    "name": "Maria Hernandez",
+    "age": 34,
+    "gender": "female",
+    "occupation": "Marketing Manager",
+    "insurance_provider": "Blue Cross Blue Shield",
+    "preferred_language": "English",
+    "emergency_contact": "Carlos Hernandez - Spouse"
+  },
+  "medical_history": {
+    "chronic_conditions": ["hypertension", "anxiety"],
+    "current_medications": [
+      "Lisinopril 10mg daily",
+      "Sertraline 50mg daily"
+    ],
+    "allergies": ["penicillin", "shellfish"],
+    "family_history": ["diabetes", "heart_disease", "depression"],
+    "previous_surgeries": ["appendectomy_2018"]
+  },
+  "lifestyle_factors": {
+    "exercise_frequency": "3_times_per_week",
+    "diet_type": "mediterranean",
+    "smoking_status": "never",
+    "alcohol_consumption": "social_drinker",
+    "sleep_hours": 7,
+    "stress_level": "moderate"
+  },
+  "health_goals": [
+    "weight_management",
+    "stress_reduction",
+    "blood_pressure_control",
+    "mental_health_maintenance"
+  ]
+}

@@ -132,7 +132,8 @@ class LightningPersonaExtractor:
         self,
         files: List[str],
         user_id: str = "lightning_user",
-        extraction_type: str = "comprehensive"
+        extraction_type: str = "comprehensive",
+        custom_schema: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
         """
         Extract persona from multiple complex files using lightning extractor.
@@ -208,7 +209,9 @@ class LightningPersonaExtractor:
                 
                 if content:
                     # Use lightning LLM provider for real extraction
-                    extracted = await self._lightning_llm_extract(content, file_type, extraction_type)
+                    extracted = await self._lightning_llm_extract(
+                        content, file_type, extraction_type, custom_schema
+                    )
                     if extracted:
                         # Merge extracted data
                         for key, value in extracted.items():
@@ -461,64 +464,34 @@ class LightningPersonaExtractor:
             print(f"   ⚠️ Text extraction failed: {e}")
             return ""
     
-    async def _lightning_llm_extract(self, content: str, file_type: str, extraction_type: str) -> Dict[str, Any]:
-        """Use lightning LLM provider to extract persona data from content."""
+    async def _lightning_llm_extract(
+        self, 
+        content: str, 
+        file_type: str, 
+        extraction_type: str, 
+        custom_schema: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        """Use lightning LLM provider to extract persona data from content with custom schema."""
         if not self.llm_provider or not content.strip():
             return {}
         
+        # Build extraction schema based on custom schema or defaults
+        if custom_schema and custom_schema.get('desired_fields'):
+            # Use custom schema
+            schema_prompt = self._build_custom_schema_prompt(custom_schema)
+            print(f"   📋 Using custom schema with {len(custom_schema.get('desired_fields', {}))} required fields")
+        else:
+            # Use default comprehensive schema
+            schema_prompt = self._build_default_schema_prompt(extraction_type)
+        
         # Create comprehensive extraction prompt
         prompt = f"""
-Analyze the following {file_type} data and extract comprehensive persona information.
+Analyze the following {file_type} data and extract persona information according to the specified schema.
 
 Data to analyze:
 {content[:3000]}...
 
-Extract and return a JSON object with the following structure:
-{{
-    "name": "person's name if mentioned",
-    "age": "age or age range if mentioned",
-    "demographics": {{
-        "age_group": "estimated age range",
-        "income_level": "estimated income bracket",
-        "education": "education level if mentioned",
-        "location": "location if mentioned",
-        "occupation": "job/profession if mentioned",
-        "family_status": "marital/family status if mentioned"
-    }},
-    "preferences": {{
-        "interests": ["list", "of", "interests"],
-        "values": ["core", "values"],
-        "communication_style": "preferred communication method",
-        "lifestyle": "lifestyle description",
-        "brand_preferences": ["preferred", "brands"]
-    }},
-    "behaviors": {{
-        "spending_patterns": "how they spend money",
-        "decision_making": "how they make decisions",
-        "technology_usage": "relationship with technology",
-        "social_behavior": "social interaction patterns",
-        "purchase_behavior": "buying patterns"
-    }},
-    "psychographics": {{
-        "personality_traits": ["key", "traits"],
-        "attitudes": ["important", "attitudes"],
-        "motivations": ["key", "motivators"],
-        "lifestyle_choices": ["lifestyle", "preferences"]
-    }},
-    "context": {{
-        "goals": ["primary", "goals"],
-        "pain_points": ["main", "challenges"],
-        "motivations": ["key", "motivators"],
-        "needs": ["unmet", "needs"],
-        "challenges": ["current", "challenges"]
-    }},
-    "financial_profile": {{
-        "income_range": "estimated income range",
-        "spending_power": "spending capacity",
-        "financial_goals": ["financial", "objectives"],
-        "investment_behavior": "investment patterns"
-    }}
-}}
+{schema_prompt}
 
 Extract real information from the data provided. If information is not available, use "Not specified" rather than making assumptions.
 Return only the JSON object, no additional text.
@@ -535,6 +508,11 @@ Return only the JSON object, no additional text.
                 json_str = json_match.group()
                 extracted_data = json.loads(json_str)
                 print(f"   ✅ Extracted {len(extracted_data)} fields from {file_type}")
+                
+                # Apply derived field calculations if specified
+                if custom_schema and custom_schema.get('derived_fields'):
+                    extracted_data = self._calculate_derived_fields(extracted_data, custom_schema['derived_fields'])
+                
                 return extracted_data
             else:
                 print(f"   ⚠️ No JSON found in LLM response")
@@ -543,6 +521,148 @@ Return only the JSON object, no additional text.
         except Exception as e:
             print(f"   ❌ LLM extraction failed: {e}")
             return {}
+    
+    def _build_custom_schema_prompt(self, custom_schema: Dict[str, Any]) -> str:
+        """Build extraction prompt for custom schema."""
+        prompt = "Extract and return a JSON object with the following structure:\n{\n"
+        
+        # Add required fields
+        if custom_schema.get('desired_fields'):
+            for field, field_type in custom_schema['desired_fields'].items():
+                prompt += f'  "{field}": "{field_type}",\n'
+        
+        # Add optional fields
+        if custom_schema.get('optional_fields'):
+            for field, field_type in custom_schema['optional_fields'].items():
+                prompt += f'  "{field}": "{field_type}" (optional),\n'
+        
+        prompt = prompt.rstrip(',\n') + "\n}"
+        
+        # Add derived fields explanation
+        if custom_schema.get('derived_fields'):
+            prompt += "\n\nDerived fields will be calculated automatically based on:"
+            for field, config in custom_schema['derived_fields'].items():
+                if isinstance(config, dict):
+                    prompt += f"\n- {field}: {config.get('description', 'Calculated field')}"
+        
+        return prompt
+    
+    def _build_default_schema_prompt(self, extraction_type: str) -> str:
+        """Build extraction prompt for default schema."""
+        if extraction_type == "basic":
+            return """Extract and return a JSON object with the following structure:
+{
+    "name": "person's name if mentioned",
+    "age": "age or age range if mentioned",
+    "occupation": "job/profession if mentioned",
+    "location": "location if mentioned",
+    "interests": ["list", "of", "interests"]
+}"""
+        elif extraction_type == "detailed":
+            return """Extract and return a JSON object with the following structure:
+{
+    "name": "person's name if mentioned",
+    "age": "age or age range if mentioned",
+    "demographics": {
+        "age_group": "estimated age range",
+        "income_level": "estimated income bracket",
+        "education": "education level if mentioned",
+        "location": "location if mentioned",
+        "occupation": "job/profession if mentioned",
+        "family_status": "marital/family status if mentioned"
+    },
+    "preferences": {
+        "interests": ["list", "of", "interests"],
+        "values": ["core", "values"],
+        "communication_style": "preferred communication method",
+        "lifestyle": "lifestyle description"
+    },
+    "behaviors": {
+        "spending_patterns": "how they spend money",
+        "decision_making": "how they make decisions",
+        "technology_usage": "relationship with technology"
+    }
+}"""
+        else:  # comprehensive
+            return """Extract and return a JSON object with the following structure:
+{
+    "name": "person's name if mentioned",
+    "age": "age or age range if mentioned",
+    "demographics": {
+        "age_group": "estimated age range",
+        "income_level": "estimated income bracket",
+        "education": "education level if mentioned",
+        "location": "location if mentioned",
+        "occupation": "job/profession if mentioned",
+        "family_status": "marital/family status if mentioned"
+    },
+    "preferences": {
+        "interests": ["list", "of", "interests"],
+        "values": ["core", "values"],
+        "communication_style": "preferred communication method",
+        "lifestyle": "lifestyle description",
+        "brand_preferences": ["preferred", "brands"]
+    },
+    "behaviors": {
+        "spending_patterns": "how they spend money",
+        "decision_making": "how they make decisions",
+        "technology_usage": "relationship with technology",
+        "social_behavior": "social interaction patterns",
+        "purchase_behavior": "buying patterns"
+    },
+    "psychographics": {
+        "personality_traits": ["key", "traits"],
+        "attitudes": ["important", "attitudes"],
+        "motivations": ["key", "motivators"],
+        "lifestyle_choices": ["lifestyle", "preferences"]
+    },
+    "context": {
+        "goals": ["primary", "goals"],
+        "pain_points": ["main", "challenges"],
+        "motivations": ["key", "motivators"],
+        "needs": ["unmet", "needs"],
+        "challenges": ["current", "challenges"]
+    },
+    "financial_profile": {
+        "income_range": "estimated income range",
+        "spending_power": "spending capacity",
+        "financial_goals": ["financial", "objectives"],
+        "investment_behavior": "investment patterns"
+    }
+}"""
+    
+    def _calculate_derived_fields(self, data: Dict[str, Any], derived_config: Dict[str, Any]) -> Dict[str, Any]:
+        """Calculate derived fields based on configuration."""
+        for field_name, config in derived_config.items():
+            try:
+                if isinstance(config, dict) and 'calculation' in config:
+                    calculation = config['calculation']
+                    source_fields = config.get('source_fields', [])
+                    
+                    # Simple derived field calculations
+                    if 'age' in calculation and 'age' in data:
+                        age_val = data.get('age')
+                        if isinstance(age_val, str) and age_val.isdigit():
+                            age = int(age_val)
+                        elif isinstance(age_val, int):
+                            age = age_val
+                        else:
+                            continue
+                        
+                        if 'young_adult' in calculation:
+                            if age < 30:
+                                data[field_name] = 'young_adult'
+                            elif age < 50:
+                                data[field_name] = 'adult'
+                            else:
+                                data[field_name] = 'senior'
+                    
+                    # Add more derived field calculations as needed
+                    
+            except Exception as e:
+                print(f"   ⚠️ Failed to calculate derived field {field_name}: {e}")
+        
+        return data
     
     def _calculate_confidence_scores_from_data(self, data: Dict[str, Any]) -> Dict[str, float]:
         """Calculate confidence scores from extracted data."""
@@ -832,6 +952,7 @@ async def main():
     parser.add_argument("--user-id", default="lightning_user", help="User ID for organization")
     parser.add_argument("--type", choices=["basic", "detailed", "comprehensive"], 
                        default="comprehensive", help="Extraction complexity level")
+    parser.add_argument("--schema", help="Path to JSON file with custom schema configuration")
     
     args = parser.parse_args()
     
@@ -842,13 +963,25 @@ async def main():
     print("⚡ Lightning Extractor Persona Analysis")
     print("=" * 60)
     
+    # Load custom schema if provided
+    custom_schema = None
+    if args.schema:
+        try:
+            with open(args.schema, 'r') as f:
+                custom_schema = json.load(f)
+            print(f"📋 Loaded custom schema from: {args.schema}")
+        except Exception as e:
+            print(f"❌ Failed to load schema: {e}")
+            return
+    
     extractor = LightningPersonaExtractor()
     
     try:
         result = await extractor.extract_complex_persona(
             files=args.files,
             user_id=args.user_id,
-            extraction_type=args.type
+            extraction_type=args.type,
+            custom_schema=custom_schema
         )
         
         print("\n" + "=" * 60)
@@ -863,21 +996,33 @@ async def main():
             print(f"📁 Files Processed: {result['metadata']['files_processed']}")
             print(f"🎯 Quality Score: {result['metadata']['quality_score']:.2%}")
             
+            if custom_schema:
+                print(f"📋 Custom Schema: Used")
+            
             # Show persona data
             persona = result.get('persona', {})
             for category, data in persona.items():
                 if data:
                     print(f"\n👤 {category.upper()}:")
-                    for key, value in data.items():
-                        print(f"   {key}: {value}")
+                    if isinstance(data, dict):
+                        for key, value in data.items():
+                            if isinstance(value, (list, dict)):
+                                print(f"   {key}: {value}")
+                            else:
+                                print(f"   {key}: {value}")
+                    else:
+                        print(f"   {data}")
             
             # Show context
             context = result.get('context', {})
             for category, items in context.items():
                 if items:
                     print(f"\n🎯 {category.upper()}:")
-                    for item in items[:3]:  # Show first 3
-                        print(f"   • {item}")
+                    if isinstance(items, list):
+                        for item in items[:3]:  # Show first 3
+                            print(f"   • {item}")
+                    else:
+                        print(f"   {items}")
             
             # Show derived insights
             insights = result.get('derived_insights', {})

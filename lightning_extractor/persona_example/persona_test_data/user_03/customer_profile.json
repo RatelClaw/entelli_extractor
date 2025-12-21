@@ -1,0 +1,48 @@
+{
+  "customer_info": {
+    "customer_id": "CUST_003_EC",
+    "name": "Alex Chen",
+    "age": 28,
+    "gender": "non_binary",
+    "location": {
+      "city": "San Francisco",
+      "state": "CA",
+      "country": "USA"
+    },
+    "occupation": "UX Designer",
+    "income_range": "75000_100000",
+    "registration_date": "2022-03-15"
+  },
+  "preferences": {
+    "product_categories": [
+      "electronics",
+      "home_decor",
+      "sustainable_products",
+      "books",
+      "fitness_equipment"
+    ],
+    "brands": [
+      "Apple",
+      "IKEA",
+      "Patagonia",
+      "Nike",
+      "West Elm"
+    ],
+    "price_sensitivity": "moderate",
+    "shopping_frequency": "weekly",
+    "preferred_channels": ["mobile_app", "website", "social_media"]
+  },
+  "communication_preferences": {
+    "email_notifications": true,
+    "sms_alerts": false,
+    "push_notifications": true,
+    "newsletter_subscription": true,
+    "personalized_recommendations": true
+  },
+  "loyalty_program": {
+    "member_since": "2022-04-01",
+    "tier": "gold",
+    "points_balance": 2450,
+    "rewards_redeemed": 8
+  }
+}

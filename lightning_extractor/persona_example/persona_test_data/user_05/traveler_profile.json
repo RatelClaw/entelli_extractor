@@ -1,0 +1,54 @@
+{
+  "traveler_info": {
+    "customer_id": "TRV_005_BT",
+    "name": "David Kim",
+    "age": 38,
+    "occupation": "Sales Director",
+    "company": "Tech Solutions Inc",
+    "home_location": "Seattle, WA",
+    "passport_countries": ["USA", "South Korea"],
+    "languages": ["English", "Korean", "Basic Spanish"]
+  },
+  "travel_profile": {
+    "travel_frequency": "frequent",
+    "annual_trips": 24,
+    "business_vs_leisure": {
+      "business": 0.75,
+      "leisure": 0.25
+    },
+    "average_trip_duration": "3_days",
+    "booking_lead_time": "2_weeks",
+    "flexibility": "moderate"
+  },
+  "preferences": {
+    "preferred_airlines": ["Delta", "United", "Korean Air"],
+    "seat_preference": "aisle",
+    "class_preference": "business",
+    "hotel_chains": ["Marriott", "Hilton", "Hyatt"],
+    "room_type": "king_bed_non_smoking",
+    "amenities": ["wifi", "gym", "business_center", "airport_shuttle"]
+  },
+  "destination_patterns": {
+    "frequent_cities": [
+      "San Francisco",
+      "New York",
+      "Chicago",
+      "Los Angeles",
+      "Seoul"
+    ],
+    "preferred_regions": ["West Coast", "East Coast", "Asia Pacific"],
+    "seasonal_preferences": {
+      "spring": "domestic_business",
+      "summer": "international_leisure",
+      "fall": "domestic_business",
+      "winter": "warm_destinations"
+    }
+  },
+  "booking_behavior": {
+    "preferred_booking_channel": "mobile_app",
+    "price_sensitivity": "low",
+    "loyalty_program_importance": "high",
+    "upgrade_frequency": "often",
+    "cancellation_insurance": "always"
+  }
+}

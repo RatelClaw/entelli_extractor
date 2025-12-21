@@ -1,0 +1,10 @@
+date,product_name,category,price,quantity,payment_method,discount_applied
+2024-01-05,iPhone 15 Case,electronics,29.99,1,credit_card,10%
+2024-01-12,Yoga Mat Premium,fitness,89.99,1,paypal,0%
+2024-01-20,Sustainable Water Bottle,lifestyle,24.99,2,credit_card,15%
+2024-02-03,Desk Organizer Set,home_office,45.99,1,apple_pay,0%
+2024-02-14,Valentine's Day Gift Set,gifts,79.99,1,credit_card,20%
+2024-02-28,Running Shoes,fitness,129.99,1,credit_card,0%
+2024-03-10,Smart Home Hub,electronics,199.99,1,paypal,5%
+2024-03-18,Organic Skincare Set,beauty,65.99,1,credit_card,10%
+2024-03-25,Bluetooth Headphones,electronics,149.99,1,apple_pay,0%

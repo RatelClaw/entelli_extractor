@@ -1,0 +1,4 @@
+customer_id,name,age,income,account_type,investment_goals,risk_tolerance,credit_score,marital_status,dependents
+CUST001,John Smith,42,125000,Premium Checking,retirement|wealth_growth,moderate,780,married,2
+CUST002,Sarah Johnson,35,95000,Standard Savings,home_purchase|education,conservative,720,single,0
+CUST003,Michael Chen,28,68000,Basic Checking,emergency_fund|travel,aggressive,690,single,0

@@ -1,0 +1,15 @@
+{
+  "customer_id": "CUST001",
+  "name": "John Smith",
+  "age": 42,
+  "annual_income": 125000,
+  "transactions": [
+    {"date": "2024-01-15", "amount": 2500, "category": "investment"},
+    {"date": "2024-02-20", "amount": 1200, "category": "savings"},
+    {"date": "2024-03-10", "amount": 3000, "category": "investment"}
+  ],
+  "investment_preferences": ["stocks", "mutual_funds", "bonds"],
+  "financial_goals": ["retirement planning", "wealth accumulation", "tax optimization"],
+  "risk_profile": "moderate",
+  "existing_products": ["checking_account", "savings_account", "credit_card"]
+}

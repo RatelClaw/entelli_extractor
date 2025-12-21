@@ -1,0 +1,40 @@
+{
+  "survey_responses": {
+    "health_priorities": [
+      "managing_blood_pressure",
+      "reducing_anxiety",
+      "maintaining_healthy_weight",
+      "improving_sleep_quality"
+    ],
+    "preferred_communication": {
+      "method": "patient_portal",
+      "frequency": "weekly_updates",
+      "language": "english"
+    },
+    "wellness_activities": {
+      "current": ["yoga", "walking", "meditation"],
+      "interested": ["swimming", "nutrition_counseling", "stress_management_classes"]
+    },
+    "barriers_to_health": [
+      "work_stress",
+      "time_constraints",
+      "medication_side_effects"
+    ],
+    "support_system": {
+      "family_support": "high",
+      "healthcare_team_satisfaction": "very_satisfied",
+      "community_resources": "moderate"
+    },
+    "technology_comfort": {
+      "smartphone_usage": "advanced",
+      "health_apps": ["MyFitnessPal", "Headspace", "Blood_Pressure_Monitor"],
+      "telemedicine_preference": "comfortable"
+    }
+  },
+  "care_preferences": {
+    "appointment_timing": "evening_preferred",
+    "provider_gender_preference": "no_preference",
+    "treatment_approach": "collaborative_decision_making",
+    "follow_up_preference": "virtual_when_possible"
+  }
+}

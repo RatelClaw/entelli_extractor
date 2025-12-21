@@ -1,0 +1,27 @@
+{
+  "personal_info": {
+    "name": "Robert Johnson",
+    "age": 45,
+    "occupation": "Software Engineer",
+    "annual_income": 135000,
+    "marital_status": "married",
+    "dependents": 2,
+    "education": "Masters in Computer Science"
+  },
+  "financial_profile": {
+    "credit_score": 785,
+    "existing_accounts": ["checking", "savings", "investment", "credit_card"],
+    "monthly_expenses": 8500,
+    "debt_to_income_ratio": 0.25,
+    "emergency_fund_months": 6
+  },
+  "investment_goals": [
+    "retirement planning",
+    "children education fund",
+    "wealth accumulation",
+    "tax optimization"
+  ],
+  "risk_profile": "moderate_aggressive",
+  "preferred_contact": "email",
+  "banking_relationship_years": 8
+}

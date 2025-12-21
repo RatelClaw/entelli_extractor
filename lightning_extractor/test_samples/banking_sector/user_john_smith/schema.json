@@ -1,0 +1,29 @@
+{
+  "desired_fields": {
+    "customer_name": "string",
+    "age": "integer",
+    "income_bracket": "string",
+    "risk_profile": "string",
+    "investment_goals": "array",
+    "financial_products": "array"
+  },
+  "optional_fields": {
+    "credit_score": "integer",
+    "existing_accounts": "array",
+    "preferred_contact_method": "string",
+    "marital_status": "string",
+    "dependents": "integer"
+  },
+  "derived_fields": {
+    "customer_segment": {
+      "description": "Customer segment classification based on income and age",
+      "calculation": "premium if income_bracket == high and age > 35 else standard",
+      "source_fields": ["income_bracket", "age"]
+    },
+    "risk_category": {
+      "description": "Investment risk category based on age",
+      "calculation": "conservative if age > 50 else moderate if age > 30 else aggressive",
+      "source_fields": ["age"]
+    }
+  }
+}

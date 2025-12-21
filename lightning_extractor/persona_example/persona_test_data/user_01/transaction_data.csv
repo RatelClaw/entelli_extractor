@@ -1,0 +1,9 @@
+date,amount,category,description,account_type
+2024-01-15,5000,investment,Monthly 401k contribution,investment
+2024-01-20,2500,investment,Stock purchase - Tech ETF,brokerage
+2024-02-01,8500,expense,Monthly living expenses,checking
+2024-02-15,5000,investment,Monthly 401k contribution,investment
+2024-02-28,1200,savings,Emergency fund deposit,savings
+2024-03-01,8200,expense,Monthly living expenses,checking
+2024-03-10,3000,investment,Mutual fund purchase,brokerage
+2024-03-15,5000,investment,Monthly 401k contribution,investment

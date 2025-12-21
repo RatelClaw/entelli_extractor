@@ -1,0 +1,33 @@
+{
+  "investment_style": "growth_oriented",
+  "preferred_assets": [
+    "technology_stocks",
+    "index_funds",
+    "international_etfs",
+    "real_estate_investment_trusts"
+  ],
+  "risk_tolerance": {
+    "level": "moderate_aggressive",
+    "volatility_comfort": "medium_high",
+    "time_horizon": "long_term"
+  },
+  "financial_goals": {
+    "retirement": {
+      "target_age": 60,
+      "target_amount": 2000000,
+      "current_savings": 450000
+    },
+    "education_fund": {
+      "target_amount": 200000,
+      "current_savings": 85000,
+      "years_remaining": 10
+    }
+  },
+  "investment_experience": "intermediate",
+  "preferred_allocation": {
+    "stocks": 60,
+    "bonds": 25,
+    "real_estate": 10,
+    "cash": 5
+  }
+}

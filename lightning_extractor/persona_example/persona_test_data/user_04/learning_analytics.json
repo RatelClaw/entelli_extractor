@@ -1,0 +1,42 @@
+{
+  "learning_behavior": {
+    "study_sessions_per_week": 5,
+    "average_session_duration": "45_minutes",
+    "preferred_study_times": ["morning", "evening"],
+    "learning_streak": 23,
+    "completion_rate": 0.87
+  },
+  "course_engagement": {
+    "courses_enrolled": 3,
+    "courses_completed": 8,
+    "current_courses": [
+      "Advanced Python Programming",
+      "Machine Learning Fundamentals",
+      "Data Visualization with D3.js"
+    ],
+    "favorite_subjects": [
+      "programming",
+      "data_science",
+      "artificial_intelligence"
+    ]
+  },
+  "interaction_patterns": {
+    "forum_posts": 45,
+    "questions_asked": 12,
+    "answers_provided": 28,
+    "peer_interactions": "high",
+    "instructor_feedback_requests": 8
+  },
+  "assessment_performance": {
+    "average_quiz_score": 0.92,
+    "assignment_submission_rate": 0.95,
+    "project_quality_rating": 4.6,
+    "peer_review_participation": "active"
+  },
+  "technology_usage": {
+    "mobile_app_usage": 0.40,
+    "desktop_usage": 0.60,
+    "offline_content_downloads": 15,
+    "video_playback_speed": "1.25x"
+  }
+}

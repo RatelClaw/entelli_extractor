@@ -1,0 +1,46 @@
+{
+  "student_info": {
+    "student_id": "STU_004_ED",
+    "name": "Priya Patel",
+    "age": 26,
+    "education_level": "bachelors_degree",
+    "field_of_study": "Computer Science",
+    "current_role": "Junior Software Developer",
+    "years_of_experience": 2,
+    "location": "Austin, TX"
+  },
+  "learning_goals": {
+    "primary_objectives": [
+      "career_advancement",
+      "skill_enhancement",
+      "certification_preparation"
+    ],
+    "target_skills": [
+      "machine_learning",
+      "cloud_computing",
+      "system_design",
+      "leadership"
+    ],
+    "timeline": "6_months",
+    "career_aspiration": "Senior Software Engineer"
+  },
+  "learning_preferences": {
+    "learning_style": "visual_kinesthetic",
+    "content_format": ["video_lectures", "hands_on_projects", "interactive_coding"],
+    "pace": "self_paced",
+    "difficulty_preference": "intermediate_to_advanced",
+    "feedback_frequency": "weekly"
+  },
+  "background": {
+    "programming_languages": ["Python", "JavaScript", "Java", "SQL"],
+    "frameworks": ["React", "Django", "Spring Boot"],
+    "tools": ["Git", "Docker", "AWS", "Jenkins"],
+    "certifications": ["AWS Cloud Practitioner"],
+    "previous_courses": 8
+  },
+  "motivation_factors": {
+    "intrinsic": ["curiosity", "problem_solving", "creativity"],
+    "extrinsic": ["salary_increase", "job_opportunities", "recognition"],
+    "support_system": "mentor_and_peers"
+  }
+}
